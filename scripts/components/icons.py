@@ -162,20 +162,59 @@ ICONS = {
 }
 
 
+OPTICAL_SCALE = {
+    "php": 1.24,
+    "tailwindcss": 1.14,
+    "pytorch": 1.08,
+    "vuedotjs": 1.06,
+    "postgresql": 1.12,
+    "laravel": 1.08,
+    "vercel": 0.94,
+}
+
+LIGHT_CONTRAST_MAP = {
+    "#F7DF1E": "#B45309",
+    "#61DAFB": "#0284C7",
+    "#06B6D4": "#0891B2",
+    "#4FC08D": "#059669",
+    "#3ECF8E": "#059669",
+    "#3DDC84": "#16A34A",
+    "#777BB4": "#5B609A",
+    "#FF2D20": "#DC2626",
+}
+
+DARK_CONTRAST_MAP = {
+    "#F7DF1E": "#FACC15",
+    "#00599C": "#38BDF8",
+    "#1572B6": "#38BDF8",
+    "#3178C6": "#60A5FA",
+    "#3776AB": "#60A5FA",
+    "#4169E1": "#60A5FA",
+    "#FF2D20": "#F87171",
+    "#5C3EE8": "#818CF8",
+}
+
+
 def render_icon(name: str, x: float, y: float, size: float = 16.0, theme: str = "dark", override_color: str | None = None) -> str:
-    """Render an official brand/language SVG icon positioned at (x, y) scaled to size."""
-    entry = ICONS.get(name.lower())
+    """Render an optically balanced official vector icon positioned at (x, y) within a size x size box."""
+    key = name.lower()
+    entry = ICONS.get(key)
     if not entry:
         return ""
     color = override_color or entry["color"]
     if color == "ADAPTIVE":
-        color = "#F8FAFC" if theme == "dark" else "#0F172A"
-    elif theme == "light" and color in {"#F7DF1E"}:
-        # Slightly deepen bright yellow for crisp contrast on alabaster light cards
-        color = "#CA8A04"
-    scale = size / 24.0
+        color = "#F5F5F7" if theme == "dark" else "#111113"
+    elif theme == "light" and color in LIGHT_CONTRAST_MAP:
+        color = LIGHT_CONTRAST_MAP[color]
+    elif theme == "dark" and color in DARK_CONTRAST_MAP:
+        color = DARK_CONTRAST_MAP[color]
+
+    opt = OPTICAL_SCALE.get(key, 1.0)
+    scale = (size / 24.0) * opt
+    tx = x + (size / 2.0) - (12.0 * scale)
+    ty = y + (size / 2.0) - (12.0 * scale)
     return (
-        f'<g transform="translate({x}, {y}) scale({scale:.4f})" fill="{esc(color)}">'
+        f'<g transform="translate({tx:.2f}, {ty:.2f}) scale({scale:.4f})" fill="{esc(color)}">'
         f'{entry["body"]}'
         f"</g>"
     )

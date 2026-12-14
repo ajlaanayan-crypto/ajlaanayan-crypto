@@ -3,7 +3,7 @@
   "public_repos": 30,
   "private_repos": 28,
   "total_repos": 58,
-  "latest_repo": "mohammad-ayan-portfolio",
+  "latest_repo": "ajlaanayan-crypto",
   "languages": [
     {
       "name": "TypeScript",
@@ -42,35 +42,35 @@
     "sih26-isro-satquery-fullstack": {
       "stars": 0,
       "language": "TypeScript",
-      "description": "Agentic vision-language GIS workspace for synchronized Optical & SAR satellite change detection."
+      "description": "Dual-panel Mapbox GIS & vision-language workflow for Optical + SAR change detection."
     },
     "forge2-multi-agent-kanban": {
       "stars": 0,
       "language": "PHP",
-      "description": "Trello-style Kanban platform built autonomously via Hermes & OpenClaw multi-agent orchestration."
+      "description": "Autonomous Kanban platform orchestrated by Hermes & OpenClaw agents in Laravel + React."
     },
     "krishi-ai": {
       "stars": 0,
       "language": "Vue",
-      "description": "Agri-AI platform for crop disease detection, soil analytics, and yield forecasting."
+      "description": "Crop disease diagnostics, soil telemetry, and yield insights built with Vue & FastAPI."
     },
     "retailx-pos": {
       "stars": 0,
       "language": "TypeScript",
-      "description": "Modern retail point of sale (POS), barcode inventory, and invoicing web application built with Next.js."
+      "description": "Next.js retail point-of-sale system with barcode inventory and instant invoicing."
     },
     "nexus-multiplayer": {
       "stars": 0,
       "language": "TypeScript",
-      "description": "Real-time multiplayer interactive 3D gaming lobby and synchronization engine."
+      "description": "Real-time multiplayer chess & 3D gaming lobby powered by Socket.IO and Firebase."
     },
     "shieldbrowser-website": {
       "stars": 0,
       "language": "HTML",
-      "description": "Official product web portal for ShieldBrowser \u2014 macOS hardware screen-share invisible privacy browser."
+      "description": "Product portal for ShieldBrowser \u2014 macOS browser engineered for screen-share privacy."
     }
   },
-  "yearly_contributions": 637,
+  "yearly_contributions": 638,
   "total_prs": 4,
   "longest_streak": 6,
   "weekly_totals": [
@@ -89,6 +89,6 @@
     14,
     22,
     26,
-    43
+    44
   ]
 }

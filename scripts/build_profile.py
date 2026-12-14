@@ -1,4 +1,4 @@
-"""Build dual-theme (light & dark) animated SVG profile components from live GitHub & game data."""
+"""Build unified dual-theme (light & dark) animated profile SVGs from live GitHub data."""
 
 from __future__ import annotations
 
@@ -11,27 +11,11 @@ import sys
 import urllib.error
 import urllib.request
 
-from components import (
-    render_abstract_constellation,
-    render_cta_button,
-    render_footer,
-    render_game_banner,
-    render_game_cell,
-    render_game_reset,
-    render_hero_banner,
-    render_nav_tab,
-    render_project_card,
-    render_stack_marquee,
-    render_telemetry_dashboard,
-    render_terminal_console,
-    render_trophies,
-)
+from components import render_profile_monolith
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BG_DIR = os.path.join(REPO_ROOT, "assets", "bg")
 DIST_DIR = os.path.join(REPO_ROOT, "assets", "dist")
 DATA_PATH = os.path.join(REPO_ROOT, "assets", "data", "stats.json")
-GAME_STATE_PATH = os.path.join(REPO_ROOT, "assets", "data", "game_state.json")
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "ajlaanayan-crypto")
 
@@ -39,50 +23,50 @@ FEATURED_REPOS = [
     {
         "repo": "sih26-isro-satquery-fullstack",
         "title": "ISRO SatQuery AI (SIH '26)",
-        "index_tag": "01 / SATELLITE AI",
+        "domain": "SATELLITE AI",
         "stack": "Next.js · Mapbox GIS · Python",
         "icons": ["typescript", "nextdotjs", "mapbox", "python"],
-        "fallback_desc": "Agentic vision-language GIS workspace for synchronized Optical & SAR satellite change detection.",
+        "fallback_desc": "Dual-panel Mapbox GIS & vision-language workflow for Optical + SAR change detection.",
     },
     {
         "repo": "forge2-multi-agent-kanban",
         "title": "Forge 2 — Multi-Agent Kanban",
-        "index_tag": "02 / MULTI-AGENT",
+        "domain": "MULTI-AGENT",
         "stack": "Laravel · React · Vite",
         "icons": ["php", "laravel", "react", "vite"],
-        "fallback_desc": "Trello-style Kanban platform built autonomously via Hermes & OpenClaw multi-agent orchestration.",
+        "fallback_desc": "Autonomous Kanban platform orchestrated by Hermes & OpenClaw agents in Laravel + React.",
     },
     {
         "repo": "krishi-ai",
-        "title": "Krishi AI — Agri Intelligence",
-        "index_tag": "03 / AGRI-AI",
+        "title": "Krishi AI",
+        "domain": "AGRI-AI",
         "stack": "FastAPI · Python · Vite",
         "icons": ["vuedotjs", "fastapi", "python", "vite"],
-        "fallback_desc": "Agri-AI platform for crop disease detection, soil analytics, and yield forecasting.",
+        "fallback_desc": "Crop disease diagnostics, soil telemetry, and yield insights built with Vue & FastAPI.",
     },
     {
         "repo": "retailx-pos",
         "title": "RetailX POS",
-        "index_tag": "04 / FINTECH POS",
+        "domain": "FINTECH POS",
         "stack": "Next.js · React · Tailwind",
         "icons": ["nextdotjs", "typescript", "react", "tailwindcss"],
-        "fallback_desc": "Modern retail point of sale (POS), barcode inventory, and invoicing web application built with Next.js.",
+        "fallback_desc": "Next.js retail point-of-sale system with barcode inventory and instant invoicing.",
     },
     {
         "repo": "nexus-multiplayer",
         "title": "Nexus Multiplayer",
-        "index_tag": "05 / REAL-TIME",
+        "domain": "REAL-TIME",
         "stack": "Next.js · Socket.IO · Firebase",
         "icons": ["typescript", "nextdotjs", "firebase", "nodedotjs"],
-        "fallback_desc": "Real-time multiplayer interactive 3D gaming lobby and synchronization engine.",
+        "fallback_desc": "Real-time multiplayer chess & 3D gaming lobby powered by Socket.IO and Firebase.",
     },
     {
         "repo": "shieldbrowser-website",
-        "title": "ShieldBrowser — Product Portal",
-        "index_tag": "06 / MACOS WEB",
+        "title": "ShieldBrowser Portal",
+        "domain": "MACOS PRIVACY",
         "stack": "CSS · Vanilla JS · Privacy",
         "icons": ["apple", "html5", "css", "javascript"],
-        "fallback_desc": "Official product web portal for ShieldBrowser — macOS hardware screen-share invisible privacy browser.",
+        "fallback_desc": "Product portal for ShieldBrowser — macOS browser engineered for screen-share privacy.",
     },
 ]
 
@@ -128,7 +112,7 @@ def _compute_streak(weeks: list[dict]) -> int:
 
 
 def fetch_stats(cached: dict) -> dict:
-    """Fetch live telemetry from GitHub API and merge safely with cached stats."""
+    """Fetch live telemetry from GitHub REST + GraphQL API and merge safely with cache."""
     token = _get_token()
     stats = dict(cached)
     stats["updated_date"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
@@ -245,74 +229,6 @@ def write_svg(theme: str, filename: str, content: str) -> None:
     print(f"Generated {os.path.relpath(path, REPO_ROOT)} ({len(content):,} bytes)")
 
 
-def build_theme(theme: str, stats: dict, game_state: dict) -> None:
-    """Render every modular SVG component for a single theme ('light' or 'dark')."""
-    bg_hero = os.path.join(BG_DIR, f"hero-{theme}.jpg")
-    bg_panel = os.path.join(BG_DIR, f"panel-{theme}.jpg")
-    bg_card = os.path.join(BG_DIR, f"card-{theme}.jpg")
-    bg_abs = os.path.join(BG_DIR, f"abstract-{theme}.jpg")
-    bg_cell = os.path.join(BG_DIR, f"cell-{theme}.jpg")
-
-    write_svg(theme, "hero-banner.svg", render_hero_banner(stats, bg_hero, theme=theme))
-
-    nav_specs = [
-        ("nav-about.svg", "About", 84, 0.0),
-        ("nav-console.svg", "Console", 96, 0.3),
-        ("nav-trophies.svg", "Honors", 90, 0.5),
-        ("nav-arcade.svg", "Arcade", 90, 0.7),
-        ("nav-projects.svg", "Work", 78, 0.9),
-        ("nav-stack.svg", "Stack", 84, 1.1),
-        ("nav-telemetry.svg", "Telemetry", 108, 1.3),
-        ("nav-connect.svg", "Connect", 96, 1.5),
-    ]
-    for fname, label, width, delay in nav_specs:
-        write_svg(theme, fname, render_nav_tab(label, theme=theme, width=width, delay_s=delay))
-
-    cta_specs = [
-        ("cta-email.svg", "Email Me", "gmail", 128, 0.0),
-        ("cta-linkedin.svg", "LinkedIn", "linkedin", 128, 0.4),
-        ("cta-portfolio.svg", "Portfolio", "vercel", 130, 0.8),
-        ("cta-repos.svg", "All Repos", "github", 132, 1.2),
-    ]
-    for fname, label, icon_key, width, delay in cta_specs:
-        write_svg(theme, fname, render_cta_button(label, icon_key, theme=theme, width=width, delay_s=delay))
-
-    write_svg(theme, "terminal-console.svg", render_terminal_console(stats, bg_panel, theme=theme))
-    write_svg(theme, "trophies.svg", render_trophies(stats, bg_abs, theme=theme))
-    write_svg(theme, "abstract-constellation.svg", render_abstract_constellation(bg_abs, theme=theme))
-    write_svg(theme, "stack-marquee.svg", render_stack_marquee(bg_panel, theme=theme))
-
-    # Playable Tic-Tac-Toe Arena
-    write_svg(theme, "game-banner.svg", render_game_banner(game_state, bg_abs, theme=theme))
-    write_svg(theme, "game-reset.svg", render_game_reset(theme=theme))
-    board = game_state.get("board", [""] * 9)
-    win_line = set(game_state.get("win_line", []))
-    for idx in range(9):
-        write_svg(
-            theme,
-            f"game-cell-{idx}.svg",
-            render_game_cell(idx, board[idx], idx in win_line, bg_cell, theme=theme),
-        )
-
-    fmeta = stats.get("featured_meta", {})
-    for idx, spec in enumerate(FEATURED_REPOS):
-        meta = fmeta.get(spec["repo"], {})
-        card_data = {
-            **spec,
-            "stars": meta.get("stars", 0),
-            "language": meta.get("language", "TypeScript"),
-            "description": meta.get("description", spec["fallback_desc"]),
-        }
-        write_svg(
-            theme,
-            f"card-{spec['repo']}.svg",
-            render_project_card(card_data, bg_card, theme=theme, delay_s=idx * 0.45),
-        )
-
-    write_svg(theme, "telemetry-dashboard.svg", render_telemetry_dashboard(stats, bg_panel, theme=theme))
-    write_svg(theme, "footer-connect.svg", render_footer(stats, bg_panel, theme=theme))
-
-
 def main() -> None:
     svg_only = "--svg-only" in sys.argv
     cached = {}
@@ -325,23 +241,20 @@ def main() -> None:
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
 
-    if os.path.isfile(GAME_STATE_PATH):
-        with open(GAME_STATE_PATH, encoding="utf-8") as f:
-            game_state = json.load(f)
-    else:
-        game_state = {
-            "board": [""] * 9,
-            "status": "playing",
-            "win_line": [],
-            "scores": {"X": 0, "O": 0, "draws": 0},
-            "last_player": "Open Board",
-            "move_count": 0,
-        }
-        with open(GAME_STATE_PATH, "w", encoding="utf-8") as f:
-            json.dump(game_state, f, indent=2)
+    fmeta = stats.get("featured_meta", {})
+    featured = []
+    for spec in FEATURED_REPOS:
+        meta = fmeta.get(spec["repo"], {})
+        featured.append({
+            **spec,
+            "stars": meta.get("stars", 0),
+            "language": meta.get("language", "TypeScript"),
+            "description": spec["fallback_desc"],
+        })
 
     for theme in ("light", "dark"):
-        build_theme(theme, stats, game_state)
+        svg = render_profile_monolith(stats, featured, theme=theme)
+        write_svg(theme, "profile.svg", svg)
 
 
 if __name__ == "__main__":
