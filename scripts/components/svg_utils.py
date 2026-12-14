@@ -1,21 +1,23 @@
-"""Shared architectural design tokens and XML helpers for the unified profile canvas."""
+"""Shared design tokens and helpers for dual-theme (light & dark) animated SVG components."""
 
+import base64
 import html
+import os
 
-FONT_SANS = "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Inter', 'Segoe UI', Arial, sans-serif"
-FONT_MONO = "'SF Mono', ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
+FONT_SANS = "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
+FONT_MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
 
 LANG_COLORS = {
     "TypeScript": "#3178C6",
-    "JavaScript": "#CA8A04",
+    "JavaScript": "#D97706",
     "Swift": "#F05138",
     "Python": "#3776AB",
     "Kotlin": "#7F52FF",
     "HTML": "#E34F26",
     "CSS": "#0284C7",
     "C++": "#00599C",
-    "PHP": "#6366F1",
-    "Vue": "#10B981",
+    "PHP": "#777BB4",
+    "Vue": "#41B883",
     "Java": "#ED8B00",
 }
 
@@ -35,44 +37,56 @@ LANG_ICON_KEYS = {
 
 THEMES = {
     "light": {
-        "canvas": "#FFFFFF",
-        "canvas_alt": "#FAFAFB",
-        "glow_a": "#0058BC",
-        "glow_b": "#6366F1",
-        "hairline": "#E4E4E7",
-        "hairline_strong": "#D4D4D8",
-        "ink": "#111113",
-        "ink_2": "#3F3F46",
-        "muted": "#71717A",
-        "accent": "#0058BC",
-        "accent_soft": "#3B82F6",
+        "bg": "#F7F8FA",
+        "surface": "#FFFFFF",
+        "surface_alpha": "0.86",
+        "surface_sub": "#F1F5F9",
+        "border": "#E2E8F0",
+        "border_strong": "#CBD5E1",
+        "ink": "#0F172A",
+        "ink_2": "#334155",
+        "muted": "#64748B",
+        "accent": "#0F172A",
+        "accent_soft": "#2563EB",
         "emerald": "#059669",
-        "track": "#ECECEF",
-        "spline_dim": "#CBD5E1",
-        "spline_hi": "#0058BC",
-        "spline_op": "0.52",
-        "bar_dim": "#CBD5E1",
-        "bar_hi": "#0058BC",
+        "track": "#E2E8F0",
+        "spark_dim": "#94A3B8",
+        "spark_hot": "#0F172A",
+        "scrim_start": "#F7F8FA",
+        "scrim_mid": "#F7F8FA",
+        "scrim_end": "#F7F8FA",
+        "scrim_op1": "0.84",
+        "scrim_op2": "0.46",
+        "scrim_op3": "0.02",
+        "panel_overlay": "0.58",
+        "card_overlay": "0.56",
+        "shimmer": "#0F172A",
     },
     "dark": {
-        "canvas": "#0A0A0D",
-        "canvas_alt": "#101014",
-        "glow_a": "#ADC6FF",
-        "glow_b": "#818CF8",
-        "hairline": "#22222A",
-        "hairline_strong": "#32323D",
-        "ink": "#F5F5F7",
-        "ink_2": "#D4D4D8",
-        "muted": "#8E8E93",
-        "accent": "#ADC6FF",
-        "accent_soft": "#60A5FA",
-        "emerald": "#34D399",
-        "track": "#1C1C23",
-        "spline_dim": "#3A3A48",
-        "spline_hi": "#ADC6FF",
-        "spline_op": "0.65",
-        "bar_dim": "#2E2E38",
-        "bar_hi": "#ADC6FF",
+        "bg": "#0A0C10",
+        "surface": "#11141C",
+        "surface_alpha": "0.84",
+        "surface_sub": "#161B26",
+        "border": "#232836",
+        "border_strong": "#32394D",
+        "ink": "#F8FAFC",
+        "ink_2": "#CBD5E1",
+        "muted": "#94A3B8",
+        "accent": "#F8FAFC",
+        "accent_soft": "#38BDF8",
+        "emerald": "#10B981",
+        "track": "#1E2432",
+        "spark_dim": "#475569",
+        "spark_hot": "#E2E8F0",
+        "scrim_start": "#0A0C10",
+        "scrim_mid": "#0A0C10",
+        "scrim_end": "#0A0C10",
+        "scrim_op1": "0.84",
+        "scrim_op2": "0.46",
+        "scrim_op3": "0.02",
+        "panel_overlay": "0.60",
+        "card_overlay": "0.58",
+        "shimmer": "#E2E8F0",
     },
 }
 
@@ -82,8 +96,17 @@ def esc(text: object) -> str:
     return html.escape(str(text), quote=True)
 
 
+def img_to_data_uri(path: str) -> str:
+    """Convert a local image file to a base64 data URI for self-contained SVGs."""
+    ext = os.path.splitext(path)[1].lower().lstrip(".")
+    mime = "image/jpeg" if ext in {"jpg", "jpeg"} else f"image/{ext}"
+    with open(path, "rb") as f:
+        encoded = base64.b64encode(f.read()).decode("ascii")
+    return f"data:{mime};base64,{encoded}"
+
+
 def wrap_svg(width: int, height: int, css: str, body: str, defs: str = "") -> str:
-    """Wrap defs, CSS animations, and vector markup into a standalone responsive SVG."""
+    """Wrap defs, CSS keyframes, and vector markup into a standalone responsive SVG."""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" fill="none" role="img">\n'

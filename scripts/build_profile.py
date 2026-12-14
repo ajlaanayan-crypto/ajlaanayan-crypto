@@ -1,4 +1,4 @@
-"""Build unified dual-theme (light & dark) animated profile SVGs from live GitHub data."""
+"""Build dual-theme (light & dark) animated SVG profile components from live GitHub telemetry."""
 
 from __future__ import annotations
 
@@ -11,9 +11,21 @@ import sys
 import urllib.error
 import urllib.request
 
-from components import render_profile_monolith
+from components import (
+    render_abstract_constellation,
+    render_cta_button,
+    render_footer,
+    render_hero_banner,
+    render_nav_tab,
+    render_project_card,
+    render_stack_marquee,
+    render_telemetry_dashboard,
+    render_terminal_console,
+    render_trophies,
+)
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BG_DIR = os.path.join(REPO_ROOT, "assets", "bg")
 DIST_DIR = os.path.join(REPO_ROOT, "assets", "dist")
 DATA_PATH = os.path.join(REPO_ROOT, "assets", "data", "stats.json")
 
@@ -23,50 +35,50 @@ FEATURED_REPOS = [
     {
         "repo": "sih26-isro-satquery-fullstack",
         "title": "ISRO SatQuery AI (SIH '26)",
-        "domain": "SATELLITE AI",
+        "index_tag": "01 / SATELLITE AI",
         "stack": "Next.js · Mapbox GIS · Python",
         "icons": ["typescript", "nextdotjs", "mapbox", "python"],
-        "fallback_desc": "Dual-panel Mapbox GIS & vision-language workflow for Optical + SAR change detection.",
+        "fallback_desc": "Agentic vision-language GIS workspace for synchronized Optical & SAR satellite change detection.",
     },
     {
         "repo": "forge2-multi-agent-kanban",
         "title": "Forge 2 — Multi-Agent Kanban",
-        "domain": "MULTI-AGENT",
+        "index_tag": "02 / MULTI-AGENT",
         "stack": "Laravel · React · Vite",
         "icons": ["php", "laravel", "react", "vite"],
-        "fallback_desc": "Autonomous Kanban platform orchestrated by Hermes & OpenClaw agents in Laravel + React.",
+        "fallback_desc": "Trello-style Kanban platform built autonomously via Hermes & OpenClaw multi-agent orchestration.",
     },
     {
         "repo": "krishi-ai",
-        "title": "Krishi AI",
-        "domain": "AGRI-AI",
+        "title": "Krishi AI — Agri Intelligence",
+        "index_tag": "03 / AGRI-AI",
         "stack": "FastAPI · Python · Vite",
         "icons": ["vuedotjs", "fastapi", "python", "vite"],
-        "fallback_desc": "Crop disease diagnostics, soil telemetry, and yield insights built with Vue & FastAPI.",
+        "fallback_desc": "Agri-AI platform for crop disease detection, soil analytics, and yield forecasting.",
     },
     {
         "repo": "retailx-pos",
         "title": "RetailX POS",
-        "domain": "FINTECH POS",
+        "index_tag": "04 / FINTECH POS",
         "stack": "Next.js · React · Tailwind",
         "icons": ["nextdotjs", "typescript", "react", "tailwindcss"],
-        "fallback_desc": "Next.js retail point-of-sale system with barcode inventory and instant invoicing.",
+        "fallback_desc": "Modern retail point of sale (POS), barcode inventory, and invoicing web application built with Next.js.",
     },
     {
-        "repo": "nexus-multiplayer",
-        "title": "Nexus Multiplayer",
-        "domain": "REAL-TIME",
-        "stack": "Next.js · Socket.IO · Firebase",
-        "icons": ["typescript", "nextdotjs", "firebase", "nodedotjs"],
-        "fallback_desc": "Real-time multiplayer chess & 3D gaming lobby powered by Socket.IO and Firebase.",
+        "repo": "mood-tunes-ai",
+        "title": "Mood Tunes AI — Vision ML",
+        "index_tag": "05 / COMPUTER VISION",
+        "stack": "FastAPI · YOLOv8 · OpenCV · React",
+        "icons": ["python", "opencv", "fastapi", "react"],
+        "fallback_desc": "Real-time computer-vision emotion & pose inference engine with ONNX, FastAPI & React.",
     },
     {
         "repo": "shieldbrowser-website",
-        "title": "ShieldBrowser Portal",
-        "domain": "MACOS PRIVACY",
+        "title": "ShieldBrowser — Product Portal",
+        "index_tag": "06 / MACOS WEB",
         "stack": "CSS · Vanilla JS · Privacy",
         "icons": ["apple", "html5", "css", "javascript"],
-        "fallback_desc": "Product portal for ShieldBrowser — macOS browser engineered for screen-share privacy.",
+        "fallback_desc": "Official product web portal for ShieldBrowser — macOS hardware screen-share invisible privacy browser.",
     },
 ]
 
@@ -112,7 +124,7 @@ def _compute_streak(weeks: list[dict]) -> int:
 
 
 def fetch_stats(cached: dict) -> dict:
-    """Fetch live telemetry from GitHub REST + GraphQL API and merge safely with cache."""
+    """Fetch live telemetry from GitHub API and merge safely with cached stats."""
     token = _get_token()
     stats = dict(cached)
     stats["updated_date"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
@@ -229,6 +241,60 @@ def write_svg(theme: str, filename: str, content: str) -> None:
     print(f"Generated {os.path.relpath(path, REPO_ROOT)} ({len(content):,} bytes)")
 
 
+def build_theme(theme: str, stats: dict) -> None:
+    """Render every modular SVG component for a single theme ('light' or 'dark')."""
+    bg_hero = os.path.join(BG_DIR, f"hero-{theme}.jpg")
+    bg_panel = os.path.join(BG_DIR, f"panel-{theme}.jpg")
+    bg_card = os.path.join(BG_DIR, f"card-{theme}.jpg")
+    bg_abs = os.path.join(BG_DIR, f"abstract-{theme}.jpg")
+
+    write_svg(theme, "hero-banner.svg", render_hero_banner(stats, bg_hero, theme=theme))
+
+    nav_specs = [
+        ("nav-about.svg", "About", 84, 0.0),
+        ("nav-console.svg", "Console", 96, 0.3),
+        ("nav-trophies.svg", "Honors", 90, 0.5),
+        ("nav-projects.svg", "Work", 78, 0.7),
+        ("nav-stack.svg", "Stack", 84, 0.9),
+        ("nav-telemetry.svg", "Telemetry", 108, 1.1),
+        ("nav-connect.svg", "Connect", 96, 1.3),
+    ]
+    for fname, label, width, delay in nav_specs:
+        write_svg(theme, fname, render_nav_tab(label, theme=theme, width=width, delay_s=delay))
+
+    cta_specs = [
+        ("cta-email.svg", "Email Me", "gmail", 128, 0.0),
+        ("cta-linkedin.svg", "LinkedIn", "linkedin", 128, 0.4),
+        ("cta-portfolio.svg", "Portfolio", "vercel", 130, 0.8),
+        ("cta-repos.svg", "All Repos", "github", 132, 1.2),
+    ]
+    for fname, label, icon_key, width, delay in cta_specs:
+        write_svg(theme, fname, render_cta_button(label, icon_key, theme=theme, width=width, delay_s=delay))
+
+    write_svg(theme, "terminal-console.svg", render_terminal_console(stats, bg_panel, theme=theme))
+    write_svg(theme, "trophies.svg", render_trophies(stats, bg_panel, theme=theme))
+    write_svg(theme, "abstract-constellation.svg", render_abstract_constellation(bg_abs, theme=theme))
+    write_svg(theme, "stack-marquee.svg", render_stack_marquee(bg_panel, theme=theme))
+
+    fmeta = stats.get("featured_meta", {})
+    for idx, spec in enumerate(FEATURED_REPOS):
+        meta = fmeta.get(spec["repo"], {})
+        card_data = {
+            **spec,
+            "stars": meta.get("stars", 0),
+            "language": meta.get("language", "TypeScript"),
+            "description": meta.get("description", spec["fallback_desc"]),
+        }
+        write_svg(
+            theme,
+            f"card-{spec['repo']}.svg",
+            render_project_card(card_data, bg_card, theme=theme, delay_s=idx * 0.45),
+        )
+
+    write_svg(theme, "telemetry-dashboard.svg", render_telemetry_dashboard(stats, bg_panel, theme=theme))
+    write_svg(theme, "footer-connect.svg", render_footer(stats, bg_panel, theme=theme))
+
+
 def main() -> None:
     svg_only = "--svg-only" in sys.argv
     cached = {}
@@ -241,20 +307,8 @@ def main() -> None:
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
 
-    fmeta = stats.get("featured_meta", {})
-    featured = []
-    for spec in FEATURED_REPOS:
-        meta = fmeta.get(spec["repo"], {})
-        featured.append({
-            **spec,
-            "stars": meta.get("stars", 0),
-            "language": meta.get("language", "TypeScript"),
-            "description": spec["fallback_desc"],
-        })
-
     for theme in ("light", "dark"):
-        svg = render_profile_monolith(stats, featured, theme=theme)
-        write_svg(theme, "profile.svg", svg)
+        build_theme(theme, stats)
 
 
 if __name__ == "__main__":

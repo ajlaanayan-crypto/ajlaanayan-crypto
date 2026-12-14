@@ -42,35 +42,35 @@
     "sih26-isro-satquery-fullstack": {
       "stars": 0,
       "language": "TypeScript",
-      "description": "Dual-panel Mapbox GIS & vision-language workflow for Optical + SAR change detection."
+      "description": "Agentic vision-language GIS workspace for synchronized Optical & SAR satellite change detection."
     },
     "forge2-multi-agent-kanban": {
       "stars": 0,
       "language": "PHP",
-      "description": "Autonomous Kanban platform orchestrated by Hermes & OpenClaw agents in Laravel + React."
+      "description": "Trello-style Kanban platform built autonomously via Hermes & OpenClaw multi-agent orchestration."
     },
     "krishi-ai": {
       "stars": 0,
       "language": "Vue",
-      "description": "Crop disease diagnostics, soil telemetry, and yield insights built with Vue & FastAPI."
+      "description": "Agri-AI platform for crop disease detection, soil analytics, and yield forecasting."
     },
     "retailx-pos": {
       "stars": 0,
       "language": "TypeScript",
-      "description": "Next.js retail point-of-sale system with barcode inventory and instant invoicing."
+      "description": "Modern retail point of sale (POS), barcode inventory, and invoicing web application built with Next.js."
     },
-    "nexus-multiplayer": {
+    "mood-tunes-ai": {
       "stars": 0,
-      "language": "TypeScript",
-      "description": "Real-time multiplayer chess & 3D gaming lobby powered by Socket.IO and Firebase."
+      "language": "JavaScript",
+      "description": "Real-time computer-vision emotion & pose inference engine with ONNX, FastAPI & React."
     },
     "shieldbrowser-website": {
       "stars": 0,
       "language": "HTML",
-      "description": "Product portal for ShieldBrowser \u2014 macOS browser engineered for screen-share privacy."
+      "description": "Official product web portal for ShieldBrowser \u2014 macOS hardware screen-share invisible privacy browser."
     }
   },
-  "yearly_contributions": 638,
+  "yearly_contributions": 639,
   "total_prs": 4,
   "longest_streak": 6,
   "weekly_totals": [
@@ -89,6 +89,6 @@
     14,
     22,
     26,
-    44
+    45
   ]
 }

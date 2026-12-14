@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="192" viewBox="0 0 580 192" fill="none" role="img">
+  <defs>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="580" height="192" rx="12" />
+    </clipPath>
+    <linearGradient id="topLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0" />
+      <stop offset="50%" stop-color="#0F172A" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+    </linearGradient>
+    
+  </defs>
+  <style>
+
+    .kicker { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 11px; font-weight: 700; fill: #64748B; letter-spacing: 1.4px; }
+    .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; letter-spacing: -0.3px; }
+    .desc { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #334155; }
+    .meta { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 12px; font-weight: 600; fill: #64748B; }
+    .star { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 12px; font-weight: 700; fill: #334155; }
+    .arrow { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 15px; font-weight: 700; fill: #0F172A; }
+
+    @keyframes arrowNudge {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.65; }
+      50% { transform: translate(3px, -2px); opacity: 1; }
+    }
+    @keyframes lineSweep {
+      0% { transform: translateX(-200px); }
+      100% { transform: translateX(620px); }
+    }
+    .nudge { animation: arrowNudge 2.8s ease-in-out 0.9s infinite; }
+    .sweep { animation: lineSweep 7s linear 0.9s infinite; }
+    
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <image href="data:image/jpeg;base64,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" x="0" y="0" width="580" height="192" preserveAspectRatio="xMidYMid slice" />
+    <rect x="0" y="0" width="580" height="192" fill="#FFFFFF" fill-opacity="0.56" />
+
+    <rect class="sweep" x="0" y="0" width="160" height="1.5" fill="url(#topLine)" />
+
+    <text x="24" y="38" class="kicker">03 / AGRI-AI</text>
+    <g transform="translate(425.52, 25.52) scale(0.7067)" fill="#059669"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></g><g transform="translate(452.00, 26.00) scale(0.6667)" fill="#009688"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></g><g transform="translate(478.00, 26.00) scale(0.6667)" fill="#3776AB"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></g><g transform="translate(504.00, 26.00) scale(0.6667)" fill="#646CFF"><path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"/></g>
+    <text class="arrow nudge" x="556" y="39" text-anchor="end">↗</text>
+
+    <text x="24" y="82" class="title">Krishi AI — Agri Intelligence</text>
+    <text x="24" y="110" class="desc">Agri-AI platform for crop disease detection, soil</text>
+    <text x="24" y="131" class="desc">analytics, and yield forecasting.</text>
+
+    <g transform="translate(23.55, 157.55) scale(0.6625)" fill="#059669"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></g>
+    <text x="46" y="170" class="meta">Vue<tspan fill="#CBD5E1" dx="8">·</tspan><tspan dx="8">FastAPI · Python · Vite</tspan></text>
+    <text x="556" y="170" text-anchor="end" class="star">★ 0</text>
+
+    <rect x="0.75" y="0.75" width="578.5" height="190.5" rx="11.5" stroke="#E2E8F0" stroke-width="1.5" />
+  </g>
+    
+</svg>

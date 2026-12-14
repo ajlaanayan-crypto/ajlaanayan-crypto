@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="32" viewBox="0 0 130 32" fill="none" role="img">
+  <defs>
+
+  </defs>
+  <style>
+
+    .lbl { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #F8FAFC; }
+    .arr { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 12px; fill: #94A3B8; }
+    @keyframes nudge {
+      0%, 100% { opacity: 0.55; transform: translate(0, 0); }
+      50% { opacity: 1; transform: translate(2px, -1px); }
+    }
+    .nudge { animation: nudge 3s ease-in-out 0.8s infinite; }
+    
+  </style>
+
+  <g transform="translate(8.48, 8.48) scale(0.6267)" fill="#F5F5F7"><path d="m12 1.608 12 20.784H0Z"/></g>
+  <text x="32" y="20.5" class="lbl">Portfolio</text>
+  <text class="arr nudge" x="120" y="20.5" text-anchor="end">↗</text>
+    
+</svg>
