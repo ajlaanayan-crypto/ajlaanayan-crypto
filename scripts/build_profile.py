@@ -1,4 +1,4 @@
-"""Build dual-theme (light & dark) animated SVG profile components from live GitHub data."""
+"""Build dual-theme (light & dark) animated SVG profile components from live GitHub & game data."""
 
 from __future__ import annotations
 
@@ -6,26 +6,32 @@ import collections
 import datetime
 import json
 import os
-import shutil
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 
 from components import (
+    render_abstract_constellation,
     render_cta_button,
     render_footer,
+    render_game_banner,
+    render_game_cell,
+    render_game_reset,
     render_hero_banner,
     render_nav_tab,
     render_project_card,
     render_stack_marquee,
     render_telemetry_dashboard,
     render_terminal_console,
+    render_trophies,
 )
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BG_DIR = os.path.join(REPO_ROOT, "assets", "bg")
 DIST_DIR = os.path.join(REPO_ROOT, "assets", "dist")
 DATA_PATH = os.path.join(REPO_ROOT, "assets", "data", "stats.json")
+GAME_STATE_PATH = os.path.join(REPO_ROOT, "assets", "data", "game_state.json")
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "ajlaanayan-crypto")
 
@@ -223,36 +229,54 @@ def write_svg(theme: str, filename: str, content: str) -> None:
     print(f"Generated {os.path.relpath(path, REPO_ROOT)} ({len(content):,} bytes)")
 
 
-def build_theme(theme: str, stats: dict) -> None:
+def build_theme(theme: str, stats: dict, game_state: dict) -> None:
     """Render every modular SVG component for a single theme ('light' or 'dark')."""
     bg_hero = os.path.join(BG_DIR, f"hero-{theme}.jpg")
     bg_panel = os.path.join(BG_DIR, f"panel-{theme}.jpg")
     bg_card = os.path.join(BG_DIR, f"card-{theme}.jpg")
+    bg_abs = os.path.join(BG_DIR, f"abstract-{theme}.jpg")
+    bg_cell = os.path.join(BG_DIR, f"cell-{theme}.jpg")
 
     write_svg(theme, "hero-banner.svg", render_hero_banner(stats, bg_hero, theme=theme))
 
     nav_specs = [
-        ("nav-about.svg", "About", 98, 0.0),
-        ("nav-console.svg", "Console", 112, 0.3),
-        ("nav-projects.svg", "Projects", 118, 0.6),
-        ("nav-stack.svg", "Stack", 98, 0.9),
-        ("nav-telemetry.svg", "Telemetry", 126, 1.2),
-        ("nav-connect.svg", "Connect", 112, 1.5),
+        ("nav-about.svg", "About", 84, 0.0),
+        ("nav-console.svg", "Console", 96, 0.3),
+        ("nav-trophies.svg", "Honors", 90, 0.5),
+        ("nav-arcade.svg", "Arcade", 90, 0.7),
+        ("nav-projects.svg", "Work", 78, 0.9),
+        ("nav-stack.svg", "Stack", 84, 1.1),
+        ("nav-telemetry.svg", "Telemetry", 108, 1.3),
+        ("nav-connect.svg", "Connect", 96, 1.5),
     ]
     for fname, label, width, delay in nav_specs:
         write_svg(theme, fname, render_nav_tab(label, theme=theme, width=width, delay_s=delay))
 
     cta_specs = [
-        ("cta-email.svg", "Email Me", "gmail", 142, 0.0),
-        ("cta-linkedin.svg", "LinkedIn", "linkedin", 142, 0.4),
-        ("cta-portfolio.svg", "Portfolio", "vercel", 146, 0.8),
-        ("cta-repos.svg", "All Repos", "github", 146, 1.2),
+        ("cta-email.svg", "Email Me", "gmail", 128, 0.0),
+        ("cta-linkedin.svg", "LinkedIn", "linkedin", 128, 0.4),
+        ("cta-portfolio.svg", "Portfolio", "vercel", 130, 0.8),
+        ("cta-repos.svg", "All Repos", "github", 132, 1.2),
     ]
     for fname, label, icon_key, width, delay in cta_specs:
         write_svg(theme, fname, render_cta_button(label, icon_key, theme=theme, width=width, delay_s=delay))
 
     write_svg(theme, "terminal-console.svg", render_terminal_console(stats, bg_panel, theme=theme))
+    write_svg(theme, "trophies.svg", render_trophies(stats, bg_abs, theme=theme))
+    write_svg(theme, "abstract-constellation.svg", render_abstract_constellation(bg_abs, theme=theme))
     write_svg(theme, "stack-marquee.svg", render_stack_marquee(bg_panel, theme=theme))
+
+    # Playable Tic-Tac-Toe Arena
+    write_svg(theme, "game-banner.svg", render_game_banner(game_state, bg_abs, theme=theme))
+    write_svg(theme, "game-reset.svg", render_game_reset(theme=theme))
+    board = game_state.get("board", [""] * 9)
+    win_line = set(game_state.get("win_line", []))
+    for idx in range(9):
+        write_svg(
+            theme,
+            f"game-cell-{idx}.svg",
+            render_game_cell(idx, board[idx], idx in win_line, bg_cell, theme=theme),
+        )
 
     fmeta = stats.get("featured_meta", {})
     for idx, spec in enumerate(FEATURED_REPOS):
@@ -274,25 +298,34 @@ def build_theme(theme: str, stats: dict) -> None:
 
 
 def main() -> None:
+    svg_only = "--svg-only" in sys.argv
     cached = {}
     if os.path.isfile(DATA_PATH):
         with open(DATA_PATH, encoding="utf-8") as f:
             cached = json.load(f)
 
-    # Remove old single-theme SVGs from dist root if present
-    if os.path.isdir(DIST_DIR):
-        for entry in os.listdir(DIST_DIR):
-            ep = os.path.join(DIST_DIR, entry)
-            if os.path.isfile(ep) and entry.endswith(".svg"):
-                os.remove(ep)
-
-    stats = fetch_stats(cached)
+    stats = cached if svg_only and cached else fetch_stats(cached)
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
 
+    if os.path.isfile(GAME_STATE_PATH):
+        with open(GAME_STATE_PATH, encoding="utf-8") as f:
+            game_state = json.load(f)
+    else:
+        game_state = {
+            "board": [""] * 9,
+            "status": "playing",
+            "win_line": [],
+            "scores": {"X": 0, "O": 0, "draws": 0},
+            "last_player": "Open Board",
+            "move_count": 0,
+        }
+        with open(GAME_STATE_PATH, "w", encoding="utf-8") as f:
+            json.dump(game_state, f, indent=2)
+
     for theme in ("light", "dark"):
-        build_theme(theme, stats)
+        build_theme(theme, stats, game_state)
 
 
 if __name__ == "__main__":

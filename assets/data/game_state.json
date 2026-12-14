@@ -1,0 +1,22 @@
+{
+  "board": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "status": "playing",
+  "win_line": [],
+  "scores": {
+    "X": 0,
+    "O": 0,
+    "draws": 0
+  },
+  "last_player": "Open Board",
+  "move_count": 0
+}

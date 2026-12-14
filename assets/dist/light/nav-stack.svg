@@ -1,20 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" fill="none" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="28" viewBox="0 0 84 28" fill="none" role="img">
   <defs>
 
   </defs>
   <style>
 
-    .lbl { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 11.5px; font-weight: 600; fill: #334155; letter-spacing: 1.1px; }
-    @keyframes lineGlow {
-      0%, 100% { opacity: 0.22; }
-      50% { opacity: 0.85; }
+    .lbl { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 11px; font-weight: 600; fill: #64748B; letter-spacing: 1.5px; }
+    @keyframes underlineGlow {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.75; }
     }
-    .bar { animation: lineGlow 3.6s ease-in-out 0.9s infinite; }
+    .bar { animation: underlineGlow 4s ease-in-out 1.1s infinite; }
     
   </style>
 
-  <rect x="0.5" y="0.5" width="97" height="33" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-  <text x="49.0" y="21" text-anchor="middle" class="lbl">STACK</text>
-  <rect class="bar" x="18" y="31" width="62" height="1.5" rx="0.75" fill="#0F172A" />
+  <text x="42.0" y="17" text-anchor="middle" class="lbl">STACK</text>
+  <rect class="bar" x="14" y="24" width="56" height="1" fill="#64748B" />
     
 </svg>

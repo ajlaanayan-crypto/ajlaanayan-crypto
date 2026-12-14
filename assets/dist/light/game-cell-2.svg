@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 112 112" fill="none" role="img">
+  <defs>
+
+    <clipPath id="cellClip">
+      <rect x="0" y="0" width="112" height="112" rx="10" />
+    </clipPath>
+    
+  </defs>
+  <style>
+
+    .coord { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 9.5px; fill: #64748B; opacity: 0.55; }
+    @keyframes strokeDraw {
+      from { stroke-dashoffset: 90; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes ringDraw {
+      from { stroke-dashoffset: 170; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes idleHint {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.55; }
+    }
+    .x-stroke { stroke-dasharray: 90; animation: strokeDraw 0.6s ease forwards; }
+    .o-ring { stroke-dasharray: 170; animation: ringDraw 0.65s ease forwards; }
+    .hint { animation: idleHint 3.2s ease-in-out infinite; }
+    
+  </style>
+
+  <g clip-path="url(#cellClip)">
+    <image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCACMAIwDASIAAhEBAxEB/8QAGwABAQEBAQEBAQAAAAAAAAAAAAECBAUDBgf/xAAnEAEBAAIBAwIFBQAAAAAAAAAAAQIRAwQSIQUxBhMiUXEUQZGh8f/EABYBAQEBAAAAAAAAAAAAAAAAAAABAv/EABURAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIRAxEAPwD+9pRKACAVFQBKWoAioAACytbYWUHg+udJ2dR87GfTn7/lydNO3OP0nV8OPPw3DL/Hg3ivFyXHKeYzR2ceXbdPt81z4zu4/HvPZO77g94EaCobACjNoFQAASgBtAXZtkBr3cfWdPjnN+1n7urbOfmIPO45cbq+LG8uHHK79m+T6L5m8f7jWHbljvGyxB6SA0AlqbAoICoqUEKIACbAEACpsB8uXHccPJ08uVuno5eXyyx8oO8qWptQQAA2gLUTYAImwWomwAEBULUAqWKgOkQBUogBtAAGbQXbIAAlAqAAbRAUQB0oVAXaAAlptKBagAAAIWoBagAIACbAHQbTaWgtqbQA2AAIAbQQFTYgGwAAQADSD6oooiiAqWibA2bS1AXaAAAACACrIgmjTUjXaCCCi7S1EoLagACUA2CAoixABqASNyEjciCSeHl9T8Sel9PzXiy5suTLH3vHj3T+Xi/GHqXVfrOTocc+zgx1uY+Ll+X5qYy/dm1qR//Z" x="0" y="0" width="112" height="112" preserveAspectRatio="xMidYMid slice" />
+    <rect x="0" y="0" width="112" height="112" fill="#FFFFFF" fill-opacity="0.78" />
+    
+        <g class="hint">
+          <line x1="48" y1="56" x2="64" y2="56" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="56" y1="48" x2="56" y2="64" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+        <text x="12" y="100" class="coord">03</text>
+        
+    <rect x="0.75" y="0.75" width="110.5" height="110.5" rx="9.5" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+    
+</svg>

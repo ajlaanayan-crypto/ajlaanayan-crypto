@@ -1,4 +1,4 @@
-"""Luxury architectural project showcase card (no pills, official stack logos)."""
+"""Luxury architectural project showcase card (zero pills, frameless official logos)."""
 
 import textwrap
 from .icons import render_icon
@@ -6,7 +6,7 @@ from .svg_utils import FONT_MONO, FONT_SANS, LANG_ICON_KEYS, THEMES, esc, img_to
 
 
 def render_project_card(project: dict, bg_path: str, theme: str = "dark", delay_s: float = 0.0) -> str:
-    """Render a 580x200 editorial showcase card with official stack logos."""
+    """Render a 580x192 editorial showcase card with frameless official stack logos."""
     t = THEMES[theme]
     bg_uri = img_to_data_uri(bg_path)
     title = project["title"]
@@ -21,23 +21,20 @@ def render_project_card(project: dict, bg_path: str, theme: str = "dark", delay_
     line1 = wrapped[0] if len(wrapped) > 0 else ""
     line2 = wrapped[1] if len(wrapped) > 1 else ""
 
-    icon_boxes = []
-    # Right-align stack icons inside top-right before arrow or bottom row
-    start_x = 554 - len(tech_icons) * 28 - 22
+    # Frameless official icons cleanly aligned top-right
+    icon_strip = []
+    start_x = 554 - len(tech_icons) * 26 - 24
     for idx, ikey in enumerate(tech_icons):
-        bx = start_x + idx * 28
-        icon_boxes.append(
-            f'<rect x="{bx}" y="22" width="24" height="24" rx="5" fill="{t["surface_sub"]}" stroke="{t["border"]}" />'
-            + render_icon(ikey, bx + 4, 26, size=16, theme=theme)
-        )
+        bx = start_x + idx * 26
+        icon_strip.append(render_icon(ikey, bx, 26, size=16, theme=theme))
 
     defs = f"""
     <clipPath id="cardClip">
-      <rect x="0" y="0" width="580" height="200" rx="12" />
+      <rect x="0" y="0" width="580" height="192" rx="12" />
     </clipPath>
     <linearGradient id="topLine" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['ink']}" stop-opacity="0" />
-      <stop offset="50%" stop-color="{t['ink']}" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="{t['ink']}" stop-opacity="0.55" />
       <stop offset="100%" stop-color="{t['ink']}" stop-opacity="0" />
     </linearGradient>
     """
@@ -64,28 +61,24 @@ def render_project_card(project: dict, bg_path: str, theme: str = "dark", delay_
 
     body = f"""
   <g clip-path="url(#cardClip)">
-    <image href="{bg_uri}" x="0" y="0" width="580" height="200" preserveAspectRatio="xMidYMid slice" />
-    <rect x="0" y="0" width="580" height="200" fill="{t['surface']}" fill-opacity="{t['card_overlay']}" />
+    <image href="{bg_uri}" x="0" y="0" width="580" height="192" preserveAspectRatio="xMidYMid slice" />
+    <rect x="0" y="0" width="580" height="192" fill="{t['surface']}" fill-opacity="{t['card_overlay']}" />
 
     <rect class="sweep" x="0" y="0" width="160" height="1.5" fill="url(#topLine)" />
 
-    <!-- Editorial Index Header (No Pill) -->
     <text x="24" y="38" class="kicker">{esc(index_tag)}</text>
-    {''.join(icon_boxes)}
+    {''.join(icon_strip)}
     <text class="arrow nudge" x="556" y="39" text-anchor="end">↗</text>
 
-    <!-- Title & Description -->
-    <text x="24" y="84" class="title">{esc(title)}</text>
-    <text x="24" y="114" class="desc">{esc(line1)}</text>
-    <text x="24" y="135" class="desc">{esc(line2)}</text>
+    <text x="24" y="82" class="title">{esc(title)}</text>
+    <text x="24" y="110" class="desc">{esc(line1)}</text>
+    <text x="24" y="131" class="desc">{esc(line2)}</text>
 
-    <!-- Footer Metadata with Official Primary Language Logo -->
-    <line x1="24" y1="156" x2="556" y2="156" stroke="{t['border']}" stroke-width="1" />
-    {render_icon(lang_icon, 24, 170, size=15, theme=theme)}
-    <text x="46" y="182" class="meta">{esc(lang)}<tspan fill="{t['border_strong']}" dx="8">·</tspan><tspan dx="8">{esc(stack_label)}</tspan></text>
-    <text x="556" y="182" text-anchor="end" class="star">★ {esc(stars)}</text>
+    {render_icon(lang_icon, 24, 158, size=15, theme=theme)}
+    <text x="46" y="170" class="meta">{esc(lang)}<tspan fill="{t['border_strong']}" dx="8">·</tspan><tspan dx="8">{esc(stack_label)}</tspan></text>
+    <text x="556" y="170" text-anchor="end" class="star">★ {esc(stars)}</text>
 
-    <rect x="0.75" y="0.75" width="578.5" height="198.5" rx="11.5" stroke="{t['border']}" stroke-width="1.5" />
+    <rect x="0.75" y="0.75" width="578.5" height="190.5" rx="11.5" stroke="{t['border']}" stroke-width="1.5" />
   </g>
     """
-    return wrap_svg(580, 200, css, body, defs)
+    return wrap_svg(580, 192, css, body, defs)
