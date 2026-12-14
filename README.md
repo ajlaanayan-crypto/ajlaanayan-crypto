@@ -139,8 +139,8 @@ ayan@iitm-box:~$ ./status.sh
   <a href="https://github.com/ajlaanayan-crypto/saga-orchestration-architecture">
     <img src="https://github-readme-stats.shion.dev/api/pin/?username=ajlaanayan-crypto&repo=saga-orchestration-architecture&theme=default_repocard&hide_border=false" alt="Saga Orchestrator Architecture" />
   </a>
-  <a href="https://github.com/ajlaanayan-crypto/portfolio-ayan">
-    <img src="https://github-readme-stats.shion.dev/api/pin/?username=ajlaanayan-crypto&repo=portfolio-ayan&theme=default_repocard&hide_border=false" alt="Portfolio Ayan" />
+  <a href="https://github.com/ajlaanayan-crypto/mohammad-ayan-portfolio">
+    <img src="https://github-readme-stats.shion.dev/api/pin/?username=ajlaanayan-crypto&repo=mohammad-ayan-portfolio&theme=default_repocard&hide_border=false" alt="Portfolio Ayan" />
   </a>
 </div>
 
