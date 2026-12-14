@@ -1,4 +1,4 @@
-"""Shared helpers for generating lightweight, GitHub-safe animated SVG components."""
+"""Shared design tokens and helpers for dual-theme (light & dark) animated SVG components."""
 
 import base64
 import html
@@ -9,16 +9,85 @@ FONT_MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, '
 
 LANG_COLORS = {
     "TypeScript": "#3178C6",
-    "JavaScript": "#F7DF1E",
+    "JavaScript": "#D97706",
     "Swift": "#F05138",
     "Python": "#3776AB",
-    "Kotlin": "#A97BFF",
+    "Kotlin": "#7F52FF",
     "HTML": "#E34F26",
-    "CSS": "#38BDF8",
+    "CSS": "#0284C7",
     "C++": "#00599C",
     "PHP": "#777BB4",
     "Vue": "#41B883",
     "Java": "#ED8B00",
+}
+
+LANG_ICON_KEYS = {
+    "TypeScript": "typescript",
+    "JavaScript": "javascript",
+    "Swift": "swift",
+    "Python": "python",
+    "Kotlin": "kotlin",
+    "HTML": "html5",
+    "CSS": "css",
+    "C++": "cplusplus",
+    "PHP": "php",
+    "Vue": "vuedotjs",
+    "Java": "java",
+}
+
+THEMES = {
+    "light": {
+        "bg": "#F7F8FA",
+        "surface": "#FFFFFF",
+        "surface_alpha": "0.86",
+        "surface_sub": "#F1F5F9",
+        "border": "#E2E8F0",
+        "border_strong": "#CBD5E1",
+        "ink": "#0F172A",
+        "ink_2": "#334155",
+        "muted": "#64748B",
+        "accent": "#0F172A",
+        "accent_soft": "#2563EB",
+        "emerald": "#059669",
+        "track": "#E2E8F0",
+        "spark_dim": "#94A3B8",
+        "spark_hot": "#0F172A",
+        "scrim_start": "#F7F8FA",
+        "scrim_mid": "#F7F8FA",
+        "scrim_end": "#F7F8FA",
+        "scrim_op1": "0.88",
+        "scrim_op2": "0.52",
+        "scrim_op3": "0.05",
+        "panel_overlay": "0.78",
+        "card_overlay": "0.80",
+        "shimmer": "#0F172A",
+    },
+    "dark": {
+        "bg": "#0A0C10",
+        "surface": "#11141C",
+        "surface_alpha": "0.84",
+        "surface_sub": "#161B26",
+        "border": "#232836",
+        "border_strong": "#32394D",
+        "ink": "#F8FAFC",
+        "ink_2": "#CBD5E1",
+        "muted": "#94A3B8",
+        "accent": "#F8FAFC",
+        "accent_soft": "#38BDF8",
+        "emerald": "#10B981",
+        "track": "#1E2432",
+        "spark_dim": "#475569",
+        "spark_hot": "#E2E8F0",
+        "scrim_start": "#0A0C10",
+        "scrim_mid": "#0A0C10",
+        "scrim_end": "#0A0C10",
+        "scrim_op1": "0.88",
+        "scrim_op2": "0.52",
+        "scrim_op3": "0.06",
+        "panel_overlay": "0.82",
+        "card_overlay": "0.82",
+        "shimmer": "#E2E8F0",
+    },
 }
 
 

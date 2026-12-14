@@ -1,95 +1,90 @@
-"""Animated & dynamic developer terminal console SVG component."""
+"""Dual-theme architectural live specification console component."""
 
-from .svg_utils import FONT_MONO, esc, img_to_data_uri, wrap_svg
+from .icons import render_icon
+from .svg_utils import FONT_MONO, THEMES, esc, img_to_data_uri, wrap_svg
 
 
-def render_terminal_console(stats: dict, bg_path: str) -> str:
-    """Render a 1000x310 animated terminal component populated with live GitHub metrics."""
+def render_terminal_console(stats: dict, bg_path: str, theme: str = "dark") -> str:
+    """Render a 1000x295 live engineering console with official platform icons."""
+    t = THEMES[theme]
     bg_uri = img_to_data_uri(bg_path)
     pub = stats.get("public_repos", 30)
     priv = stats.get("private_repos", 28)
     total = stats.get("total_repos", 58)
     contribs = stats.get("yearly_contributions", 628)
-    top_langs = ", ".join(item["name"] for item in stats.get("languages", [])[:4]) or "TypeScript, Swift, Python, Kotlin"
+    top_langs = ", ".join(item["name"] for item in stats.get("languages", [])[:4]) or "TypeScript, HTML, JavaScript, Swift"
     latest_repo = stats.get("latest_repo", "ajlaanayan-crypto")
 
     defs = """
     <clipPath id="termClip">
-      <rect x="0" y="0" width="1000" height="310" rx="16" />
+      <rect x="0" y="0" width="1000" height="295" rx="12" />
     </clipPath>
-    <linearGradient id="termOverlay" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#070B14" stop-opacity="0.88" />
-      <stop offset="100%" stop-color="#050811" stop-opacity="0.95" />
-    </linearGradient>
     """
 
     css = f"""
-    .bar-title {{ font-family: {FONT_MONO}; font-size: 12.5px; fill: #64748B; }}
-    .prompt {{ font-family: {FONT_MONO}; font-size: 14px; font-weight: 700; fill: #22D3EE; }}
-    .cmd {{ font-family: {FONT_MONO}; font-size: 14px; font-weight: 600; fill: #F8FAFC; }}
-    .key {{ font-family: {FONT_MONO}; font-size: 13.5px; fill: #818CF8; }}
-    .val {{ font-family: {FONT_MONO}; font-size: 13.5px; fill: #CBD5E1; }}
-    .ok {{ font-family: {FONT_MONO}; font-size: 13.5px; font-weight: 600; fill: #10B981; }}
+    .bar-title {{ font-family: {FONT_MONO}; font-size: 12px; font-weight: 600; fill: {t['muted']}; letter-spacing: 0.5px; }}
+    .prompt {{ font-family: {FONT_MONO}; font-size: 13.5px; font-weight: 700; fill: {t['accent_soft']}; }}
+    .cmd {{ font-family: {FONT_MONO}; font-size: 13.5px; font-weight: 700; fill: {t['ink']}; }}
+    .key {{ font-family: {FONT_MONO}; font-size: 13px; font-weight: 600; fill: {t['muted']}; }}
+    .val {{ font-family: {FONT_MONO}; font-size: 13px; fill: {t['ink_2']}; }}
+    .ok {{ font-family: {FONT_MONO}; font-size: 13px; font-weight: 600; fill: {t['emerald']}; }}
 
     @keyframes fadeLine {{
-      0%, 100% {{ opacity: 0.78; }}
+      0%, 100% {{ opacity: 0.85; }}
       50% {{ opacity: 1; }}
     }}
     @keyframes blinkCursor {{
       0%, 49% {{ opacity: 1; }}
       50%, 100% {{ opacity: 0; }}
     }}
-    .l1 {{ animation: fadeLine 8s ease-in-out 0s infinite; }}
-    .l2 {{ animation: fadeLine 8s ease-in-out 0.6s infinite; }}
-    .l3 {{ animation: fadeLine 8s ease-in-out 1.2s infinite; }}
-    .l4 {{ animation: fadeLine 8s ease-in-out 1.8s infinite; }}
+    .l1 {{ animation: fadeLine 6s ease-in-out 0s infinite; }}
+    .l2 {{ animation: fadeLine 6s ease-in-out 0.8s infinite; }}
+    .l3 {{ animation: fadeLine 6s ease-in-out 1.6s infinite; }}
     .cursor {{ animation: blinkCursor 1.05s steps(1) infinite; }}
     """
 
     body = f"""
   <g clip-path="url(#termClip)">
-    <image href="{bg_uri}" x="0" y="0" width="1000" height="310" preserveAspectRatio="xMidYMid slice" />
-    <rect x="0" y="0" width="1000" height="310" fill="url(#termOverlay)" />
+    <image href="{bg_uri}" x="0" y="0" width="1000" height="295" preserveAspectRatio="xMidYMid slice" />
+    <rect x="0" y="0" width="1000" height="295" fill="{t['surface']}" fill-opacity="{t['panel_overlay']}" />
 
-    <!-- Window Chrome -->
-    <rect x="0" y="0" width="1000" height="38" fill="#0F172A" fill-opacity="0.72" />
-    <line x1="0" y1="38" x2="1000" y2="38" stroke="#1E293B" stroke-width="1" />
-    <circle cx="24" cy="19" r="5.5" fill="#EF4444" fill-opacity="0.88" />
-    <circle cx="44" cy="19" r="5.5" fill="#F59E0B" fill-opacity="0.88" />
-    <circle cx="64" cy="19" r="5.5" fill="#10B981" fill-opacity="0.88" />
-    <text x="500" y="23" text-anchor="middle" class="bar-title">ayan@iitm-box:~/Projects — live-spec (zsh)</text>
+    <!-- Header Chrome -->
+    <rect x="0" y="0" width="1000" height="38" fill="{t['surface_sub']}" fill-opacity="0.92" />
+    <line x1="0" y1="38" x2="1000" y2="38" stroke="{t['border']}" stroke-width="1" />
+    <circle cx="22" cy="19" r="5" fill="{t['border_strong']}" />
+    <circle cx="40" cy="19" r="5" fill="{t['border_strong']}" />
+    <circle cx="58" cy="19" r="5" fill="{t['border_strong']}" />
+    <text x="500" y="23" text-anchor="middle" class="bar-title">ayan@iitm-box:~/Projects — workspace.spec</text>
+    {render_icon("apple", 928, 12, size=14, theme=theme)}
+    {render_icon("android", 950, 12, size=14, theme=theme)}
+    {render_icon("github", 972, 12, size=14, theme=theme)}
 
-    <!-- Line 1: whoami -->
+    <!-- Spec Block -->
     <g class="l1">
-      <text x="28" y="72" class="prompt">➜</text>
-      <text x="48" y="72" class="cmd">ayan --profile</text>
-      <text x="48" y="96" class="key">education</text><text x="172" y="96" class="val">: IIT Madras (BS Data Science &amp; Applications)</text>
-      <text x="48" y="118" class="key">focus</text><text x="172" y="118" class="val">: Distributed Systems • Native Swift/Compose • Applied AI</text>
+      <text x="28" y="72" class="prompt">$</text>
+      <text x="46" y="72" class="cmd">cat profile.spec</text>
+      <text x="46" y="96" class="key">institution</text><text x="166" y="96" class="val">: Indian Institute of Technology Madras (BS Data Science)</text>
+      <text x="46" y="118" class="key">disciplines</text><text x="166" y="118" class="val">: Distributed Systems · Native Swift/Kotlin · Applied ML</text>
     </g>
 
-    <!-- Line 2: live telemetry -->
     <g class="l2">
-      <text x="28" y="154" class="prompt">➜</text>
-      <text x="48" y="154" class="cmd">gh telemetry --live</text>
-      <text x="48" y="178" class="key">repos</text><text x="172" y="178" class="val">: {esc(total)} total ({esc(pub)} public / {esc(priv)} private)</text>
-      <text x="48" y="200" class="key">activity</text><text x="172" y="200" class="val">: {esc(contribs)} contributions (12m) • latest push: {esc(latest_repo)}</text>
-      <text x="48" y="222" class="key">top_langs</text><text x="172" y="222" class="val">: {esc(top_langs)}</text>
+      <text x="28" y="154" class="prompt">$</text>
+      <text x="46" y="154" class="cmd">gh telemetry --sync</text>
+      <text x="46" y="178" class="key">repositories</text><text x="166" y="178" class="val">: {esc(total)} total ({esc(pub)} public · {esc(priv)} private)</text>
+      <text x="46" y="200" class="key">yearly_pulse</text><text x="166" y="200" class="val">: {esc(contribs)} contributions · active repo: {esc(latest_repo)}</text>
+      <text x="46" y="222" class="key">primary_code</text><text x="166" y="222" class="val">: {esc(top_langs)}</text>
     </g>
 
-    <!-- Line 3: status -->
     <g class="l3">
-      <text x="28" y="258" class="prompt">➜</text>
-      <text x="48" y="258" class="cmd">./status.sh</text>
-      <text x="165" y="258" class="ok">[ONLINE] Systems, Apple/Android &amp; AI Collaborations</text>
+      <text x="28" y="256" class="prompt">$</text>
+      <text x="46" y="256" class="cmd">./status.sh</text>
+      <text x="156" y="256" class="ok">READY · Open to Systems, Apple/Android &amp; AI Collaborations</text>
     </g>
 
-    <!-- Blinking prompt -->
-    <g class="l4">
-      <text x="28" y="286" class="prompt">➜</text>
-      <rect class="cursor" x="48" y="273" width="9" height="16" rx="1.5" fill="#22D3EE" />
-    </g>
+    <text x="28" y="282" class="prompt">$</text>
+    <rect class="cursor" x="46" y="269" width="8.5" height="15" rx="1" fill="{t['ink']}" />
 
-    <rect x="0.75" y="0.75" width="998.5" height="308.5" rx="15.5" stroke="#1E293B" stroke-width="1.5" />
+    <rect x="0.75" y="0.75" width="998.5" height="293.5" rx="11.5" stroke="{t['border']}" stroke-width="1.5" />
   </g>
     """
-    return wrap_svg(1000, 310, css, body, defs)
+    return wrap_svg(1000, 295, css, body, defs)

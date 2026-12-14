@@ -1,89 +1,91 @@
-"""Animated clickable showcase card SVG component."""
+"""Luxury architectural project showcase card (no pills, official stack logos)."""
 
 import textwrap
-from .svg_utils import FONT_MONO, FONT_SANS, LANG_COLORS, esc, img_to_data_uri, wrap_svg
+from .icons import render_icon
+from .svg_utils import FONT_MONO, FONT_SANS, LANG_ICON_KEYS, THEMES, esc, img_to_data_uri, wrap_svg
 
 
-def render_project_card(project: dict, bg_path: str, delay_s: float = 0.0) -> str:
-    """Render a 580x190 animated dark-glass project showcase card."""
+def render_project_card(project: dict, bg_path: str, theme: str = "dark", delay_s: float = 0.0) -> str:
+    """Render a 580x200 editorial showcase card with official stack logos."""
+    t = THEMES[theme]
     bg_uri = img_to_data_uri(bg_path)
     title = project["title"]
-    badge = project.get("badge", "PUBLIC")
-    badge_color = project.get("badge_color", "#22D3EE")
+    index_tag = project.get("index_tag", "01 / PROJECT")
     lang = project.get("language", "TypeScript")
-    lang_color = LANG_COLORS.get(lang, "#38BDF8")
+    lang_icon = LANG_ICON_KEYS.get(lang, "typescript")
     stars = project.get("stars", 0)
-    stack = project.get("stack", lang)
+    stack_label = project.get("stack", lang)
+    tech_icons = project.get("icons", [lang_icon])[:4]
 
-    wrapped = textwrap.wrap(project["description"], width=52)[:2]
+    wrapped = textwrap.wrap(project["description"], width=54)[:2]
     line1 = wrapped[0] if len(wrapped) > 0 else ""
     line2 = wrapped[1] if len(wrapped) > 1 else ""
 
+    icon_boxes = []
+    # Right-align stack icons inside top-right before arrow or bottom row
+    start_x = 554 - len(tech_icons) * 28 - 22
+    for idx, ikey in enumerate(tech_icons):
+        bx = start_x + idx * 28
+        icon_boxes.append(
+            f'<rect x="{bx}" y="22" width="24" height="24" rx="5" fill="{t["surface_sub"]}" stroke="{t["border"]}" />'
+            + render_icon(ikey, bx + 4, 26, size=16, theme=theme)
+        )
+
     defs = f"""
     <clipPath id="cardClip">
-      <rect x="0" y="0" width="580" height="190" rx="16" />
+      <rect x="0" y="0" width="580" height="200" rx="12" />
     </clipPath>
-    <linearGradient id="topGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{esc(badge_color)}" stop-opacity="0" />
-      <stop offset="50%" stop-color="{esc(badge_color)}" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    <linearGradient id="topLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['ink']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{t['ink']}" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="{t['ink']}" stop-opacity="0" />
     </linearGradient>
     """
 
     css = f"""
-    .title {{ font-family: {FONT_SANS}; font-size: 20px; font-weight: 700; fill: #F8FAFC; }}
-    .badge {{ font-family: {FONT_MONO}; font-size: 11px; font-weight: 700; fill: {esc(badge_color)}; letter-spacing: 0.9px; }}
-    .desc {{ font-family: {FONT_SANS}; font-size: 14px; fill: #94A3B8; }}
-    .meta {{ font-family: {FONT_MONO}; font-size: 12.5px; fill: #CBD5E1; }}
-    .arrow {{ font-family: {FONT_MONO}; font-size: 16px; font-weight: 700; fill: {esc(badge_color)}; }}
+    .kicker {{ font-family: {FONT_MONO}; font-size: 11px; font-weight: 700; fill: {t['muted']}; letter-spacing: 1.4px; }}
+    .title {{ font-family: {FONT_SANS}; font-size: 20px; font-weight: 700; fill: {t['ink']}; letter-spacing: -0.3px; }}
+    .desc {{ font-family: {FONT_SANS}; font-size: 14px; fill: {t['ink_2']}; }}
+    .meta {{ font-family: {FONT_MONO}; font-size: 12px; font-weight: 600; fill: {t['muted']}; }}
+    .star {{ font-family: {FONT_MONO}; font-size: 12px; font-weight: 700; fill: {t['ink_2']}; }}
+    .arrow {{ font-family: {FONT_MONO}; font-size: 15px; font-weight: 700; fill: {t['ink']}; }}
 
-    @keyframes pulseBeacon {{
-      0%, 100% {{ opacity: 1; transform: scale(1); }}
-      50% {{ opacity: 0.4; transform: scale(1.3); }}
-    }}
     @keyframes arrowNudge {{
-      0%, 100% {{ transform: translate(0px, 0px); opacity: 0.75; }}
-      50% {{ transform: translate(4px, -2px); opacity: 1; }}
+      0%, 100% {{ transform: translate(0px, 0px); opacity: 0.65; }}
+      50% {{ transform: translate(3px, -2px); opacity: 1; }}
     }}
     @keyframes lineSweep {{
-      0% {{ transform: translateX(-220px); }}
+      0% {{ transform: translateX(-200px); }}
       100% {{ transform: translateX(620px); }}
     }}
-    .beacon {{ transform-box: fill-box; transform-origin: center; animation: pulseBeacon 2.6s ease-in-out {delay_s}s infinite; }}
-    .nudge {{ animation: arrowNudge 2.4s ease-in-out {delay_s}s infinite; }}
-    .top-sweep {{ animation: lineSweep 6s linear {delay_s}s infinite; }}
+    .nudge {{ animation: arrowNudge 2.8s ease-in-out {delay_s}s infinite; }}
+    .sweep {{ animation: lineSweep 7s linear {delay_s}s infinite; }}
     """
-
-    badge_w = max(84, len(badge) * 8 + 30)
 
     body = f"""
   <g clip-path="url(#cardClip)">
-    <image href="{bg_uri}" x="0" y="0" width="580" height="190" preserveAspectRatio="xMidYMid slice" />
-    <rect x="0" y="0" width="580" height="190" fill="#060A14" fill-opacity="0.78" />
+    <image href="{bg_uri}" x="0" y="0" width="580" height="200" preserveAspectRatio="xMidYMid slice" />
+    <rect x="0" y="0" width="580" height="200" fill="{t['surface']}" fill-opacity="{t['card_overlay']}" />
 
-    <!-- Animated top shimmer line -->
-    <rect class="top-sweep" x="0" y="0" width="180" height="2" fill="url(#topGlow)" />
+    <rect class="sweep" x="0" y="0" width="160" height="1.5" fill="url(#topLine)" />
 
-    <!-- Badge -->
-    <rect x="24" y="22" width="{badge_w}" height="24" rx="12" fill="#0F172A" fill-opacity="0.9" stroke="{esc(badge_color)}" stroke-opacity="0.35" />
-    <circle class="beacon" cx="38" cy="34" r="3.5" fill="{esc(badge_color)}" />
-    <text x="48" y="38" class="badge">{esc(badge)}</text>
+    <!-- Editorial Index Header (No Pill) -->
+    <text x="24" y="38" class="kicker">{esc(index_tag)}</text>
+    {''.join(icon_boxes)}
+    <text class="arrow nudge" x="556" y="39" text-anchor="end">↗</text>
 
-    <!-- Open link arrow -->
-    <text class="arrow nudge" x="540" y="39">↗</text>
+    <!-- Title & Description -->
+    <text x="24" y="84" class="title">{esc(title)}</text>
+    <text x="24" y="114" class="desc">{esc(line1)}</text>
+    <text x="24" y="135" class="desc">{esc(line2)}</text>
 
-    <!-- Title & description -->
-    <text x="24" y="80" class="title">{esc(title)}</text>
-    <text x="24" y="108" class="desc">{esc(line1)}</text>
-    <text x="24" y="128" class="desc">{esc(line2)}</text>
+    <!-- Footer Metadata with Official Primary Language Logo -->
+    <line x1="24" y1="156" x2="556" y2="156" stroke="{t['border']}" stroke-width="1" />
+    {render_icon(lang_icon, 24, 170, size=15, theme=theme)}
+    <text x="46" y="182" class="meta">{esc(lang)}<tspan fill="{t['border_strong']}" dx="8">·</tspan><tspan dx="8">{esc(stack_label)}</tspan></text>
+    <text x="556" y="182" text-anchor="end" class="star">★ {esc(stars)}</text>
 
-    <!-- Footer metadata -->
-    <line x1="24" y1="148" x2="556" y2="148" stroke="#1E293B" stroke-width="1" />
-    <circle cx="30" cy="168" r="5" fill="{esc(lang_color)}" />
-    <text x="43" y="172" class="meta">{esc(lang)}<tspan fill="#475569" dx="8">•</tspan><tspan fill="#94A3B8" dx="8">{esc(stack)}</tspan></text>
-    <text x="554" y="172" text-anchor="end" class="meta">★ {esc(stars)}</text>
-
-    <rect x="0.75" y="0.75" width="578.5" height="188.5" rx="15.5" stroke="#1E293B" stroke-width="1.5" />
+    <rect x="0.75" y="0.75" width="578.5" height="198.5" rx="11.5" stroke="{t['border']}" stroke-width="1.5" />
   </g>
     """
-    return wrap_svg(580, 190, css, body, defs)
+    return wrap_svg(580, 200, css, body, defs)

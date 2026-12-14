@@ -1,75 +1,76 @@
-"""Animated hero banner component with embedded generated dark architectural artwork."""
+"""Luxury architectural hero banner component (light & dark themes) with official icons."""
 
-from .svg_utils import FONT_MONO, FONT_SANS, esc, img_to_data_uri, wrap_svg
+from .icons import render_icon
+from .svg_utils import FONT_MONO, FONT_SANS, THEMES, esc, img_to_data_uri, wrap_svg
+
+HERO_STACK_ICONS = ["typescript", "python", "swift", "kotlin", "nextdotjs", "pytorch", "postgresql", "docker"]
 
 
-def render_hero_banner(stats: dict, bg_path: str) -> str:
-    """Render the animated 1200x360 hero banner SVG with custom generated background."""
+def render_hero_banner(stats: dict, bg_path: str, theme: str = "dark") -> str:
+    """Render a 1200x360 luxury editorial hero banner with generated abstract artwork."""
+    t = THEMES[theme]
     bg_uri = img_to_data_uri(bg_path)
     total_repos = stats.get("total_repos", 58)
     contributions = stats.get("yearly_contributions", 628)
-    top_langs = len(stats.get("languages", [])) or 8
+    streak = stats.get("longest_streak", 6)
+
+    icon_strip = []
+    for idx, key in enumerate(HERO_STACK_ICONS):
+        ix = 52 + idx * 34
+        icon_strip.append(
+            f'<rect x="{ix}" y="218" width="26" height="26" rx="6" fill="{t["surface"]}" fill-opacity="{t["surface_alpha"]}" stroke="{t["border"]}" />'
+            + render_icon(key, ix + 5, 223, size=16, theme=theme)
+        )
 
     defs = f"""
     <clipPath id="heroClip">
-      <rect x="0" y="0" width="1200" height="360" rx="18" />
+      <rect x="0" y="0" width="1200" height="360" rx="14" />
     </clipPath>
     <linearGradient id="leftScrim" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#050811" stop-opacity="0.80" />
-      <stop offset="48%" stop-color="#060A15" stop-opacity="0.45" />
-      <stop offset="82%" stop-color="#060A15" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#060A15" stop-opacity="0.04" />
+      <stop offset="0%" stop-color="{t['scrim_start']}" stop-opacity="{t['scrim_op1']}" />
+      <stop offset="52%" stop-color="{t['scrim_mid']}" stop-opacity="{t['scrim_op2']}" />
+      <stop offset="85%" stop-color="{t['scrim_end']}" stop-opacity="{t['scrim_op3']}" />
+      <stop offset="100%" stop-color="{t['scrim_end']}" stop-opacity="0.02" />
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" />
-      <stop offset="55%" stop-color="#6366F1" />
-      <stop offset="100%" stop-color="#A855F7" />
+    <linearGradient id="ruleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['ink']}" stop-opacity="0.9" />
+      <stop offset="65%" stop-color="{t['muted']}" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="{t['muted']}" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
-      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
-    </linearGradient>
-    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.45" />
-      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.12" />
+    <linearGradient id="shimmerSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['shimmer']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{t['shimmer']}" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="{t['shimmer']}" stop-opacity="0" />
     </linearGradient>
     """
 
     css = f"""
-    .title {{ font-family: {FONT_SANS}; font-size: 54px; font-weight: 800; fill: #F8FAFC; letter-spacing: -1.2px; }}
-    .eyebrow {{ font-family: {FONT_MONO}; font-size: 13px; font-weight: 600; fill: #94A3B8; letter-spacing: 1.6px; }}
-    .role {{ font-family: {FONT_MONO}; font-size: 19px; font-weight: 500; fill: #22D3EE; }}
-    .sub {{ font-family: {FONT_SANS}; font-size: 16px; font-weight: 400; fill: #CBD5E1; }}
-    .hud-val {{ font-family: {FONT_MONO}; font-size: 14px; font-weight: 700; fill: #F8FAFC; }}
-    .hud-lbl {{ font-family: {FONT_MONO}; font-size: 12px; font-weight: 500; fill: #94A3B8; }}
+    .eyebrow {{ font-family: {FONT_MONO}; font-size: 12px; font-weight: 600; fill: {t['muted']}; letter-spacing: 2px; }}
+    .title {{ font-family: {FONT_SANS}; font-size: 54px; font-weight: 800; fill: {t['ink']}; letter-spacing: -1.5px; }}
+    .role {{ font-family: {FONT_SANS}; font-size: 18px; font-weight: 500; fill: {t['ink_2']}; letter-spacing: -0.2px; }}
+    .metric-val {{ font-family: {FONT_SANS}; font-size: 22px; font-weight: 700; fill: {t['ink']}; }}
+    .metric-lbl {{ font-family: {FONT_MONO}; font-size: 11px; font-weight: 500; fill: {t['muted']}; letter-spacing: 0.9px; }}
 
     @keyframes pulseDot {{
       0%, 100% {{ opacity: 1; transform: scale(1); }}
-      50% {{ opacity: 0.45; transform: scale(1.35); }}
+      50% {{ opacity: 0.4; transform: scale(1.25); }}
     }}
     @keyframes sweep {{
-      0% {{ transform: translateX(-320px); }}
-      100% {{ transform: translateX(1320px); }}
+      0% {{ transform: translateX(-340px); }}
+      100% {{ transform: translateX(1340px); }}
     }}
-    @keyframes barBreathe {{
-      0%, 100% {{ opacity: 0.85; width: 140px; }}
-      50% {{ opacity: 1; width: 210px; }}
+    @keyframes ruleBreath {{
+      0%, 100% {{ width: 96px; opacity: 0.75; }}
+      50% {{ width: 156px; opacity: 1; }}
     }}
-    @keyframes floatSlow {{
-      0%, 100% {{ transform: translateY(0px); }}
-      50% {{ transform: translateY(-7px); }}
-    }}
-    @keyframes role1 {{ 0%, 21% {{ opacity: 1; transform: translateY(0px); }} 25%, 96% {{ opacity: 0; transform: translateY(8px); }} 100% {{ opacity: 1; transform: translateY(0px); }} }}
-    @keyframes role2 {{ 0%, 22% {{ opacity: 0; transform: translateY(8px); }} 26%, 46% {{ opacity: 1; transform: translateY(0px); }} 50%, 100% {{ opacity: 0; transform: translateY(-6px); }} }}
-    @keyframes role3 {{ 0%, 47% {{ opacity: 0; transform: translateY(8px); }} 51%, 71% {{ opacity: 1; transform: translateY(0px); }} 75%, 100% {{ opacity: 0; transform: translateY(-6px); }} }}
-    @keyframes role4 {{ 0%, 72% {{ opacity: 0; transform: translateY(8px); }} 76%, 96% {{ opacity: 1; transform: translateY(0px); }} 100% {{ opacity: 0; transform: translateY(-6px); }} }}
+    @keyframes role1 {{ 0%, 21% {{ opacity: 1; transform: translateY(0px); }} 25%, 96% {{ opacity: 0; transform: translateY(6px); }} 100% {{ opacity: 1; transform: translateY(0px); }} }}
+    @keyframes role2 {{ 0%, 22% {{ opacity: 0; transform: translateY(6px); }} 26%, 46% {{ opacity: 1; transform: translateY(0px); }} 50%, 100% {{ opacity: 0; transform: translateY(-5px); }} }}
+    @keyframes role3 {{ 0%, 47% {{ opacity: 0; transform: translateY(6px); }} 51%, 71% {{ opacity: 1; transform: translateY(0px); }} 75%, 100% {{ opacity: 0; transform: translateY(-5px); }} }}
+    @keyframes role4 {{ 0%, 72% {{ opacity: 0; transform: translateY(6px); }} 76%, 96% {{ opacity: 1; transform: translateY(0px); }} 100% {{ opacity: 0; transform: translateY(-5px); }} }}
 
-    .dot-live {{ transform-box: fill-box; transform-origin: center; animation: pulseDot 2.2s ease-in-out infinite; }}
-    .scan {{ animation: sweep 7.5s linear infinite; }}
-    .accent-bar {{ animation: barBreathe 4.2s ease-in-out infinite; }}
-    .orbit-group {{ animation: floatSlow 6s ease-in-out infinite; }}
+    .dot-live {{ transform-box: fill-box; transform-origin: center; animation: pulseDot 2.4s ease-in-out infinite; }}
+    .scan {{ animation: sweep 8.5s linear infinite; }}
+    .rule {{ animation: ruleBreath 5s ease-in-out infinite; }}
     .r1 {{ animation: role1 14s ease-in-out infinite; }}
     .r2 {{ animation: role2 14s ease-in-out infinite; }}
     .r3 {{ animation: role3 14s ease-in-out infinite; }}
@@ -80,59 +81,42 @@ def render_hero_banner(stats: dict, bg_path: str) -> str:
   <g clip-path="url(#heroClip)">
     <image href="{bg_uri}" x="0" y="0" width="1200" height="360" preserveAspectRatio="xMidYMid slice" />
     <rect x="0" y="0" width="1200" height="360" fill="url(#leftScrim)" />
+    <rect class="scan" x="0" y="0" width="280" height="360" fill="url(#shimmerSweep)" />
 
-    <!-- Subtle animated scan-beam across glass -->
-    <rect class="scan" x="0" y="0" width="260" height="360" fill="url(#scanGrad)" />
+    <!-- Editorial Eyebrow -->
+    <circle class="dot-live" cx="56" cy="54" r="3.5" fill="{t['emerald']}" />
+    <text x="70" y="58" class="eyebrow">IIT MADRAS  ·  BS DATA SCIENCE  ·  SYSTEMS ARCHITECT</text>
 
-    <!-- Floating minimal orbital node graphic on right -->
-    <g class="orbit-group" opacity="0.88">
-      <circle cx="1015" cy="178" r="88" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6">
-        <animateTransform attributeName="transform" type="rotate" from="0 1015 178" to="360 1015 178" dur="28s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1015" cy="178" r="56" stroke="#6366F1" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="18 8">
-        <animateTransform attributeName="transform" type="rotate" from="360 1015 178" to="0 1015 178" dur="18s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1015" cy="178" r="6" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1103" cy="178" r="3.5" fill="#A855F7">
-        <animateTransform attributeName="transform" type="rotate" from="0 1015 178" to="360 1015 178" dur="12s" repeatCount="indefinite" />
-      </circle>
+    <!-- Primary Wordmark -->
+    <text x="52" y="130" class="title">Mohammad Ayan</text>
+    <rect class="rule" x="52" y="148" width="120" height="2" rx="1" fill="url(#ruleGrad)" />
+
+    <!-- Animated Role Lines -->
+    <text x="52" y="188" class="role r1">Distributed Systems, Cloud Architecture &amp; Microservices</text>
+    <text x="52" y="188" class="role r2">Native macOS / iOS (Swift) &amp; Android (Kotlin Compose / KMP)</text>
+    <text x="52" y="188" class="role r3">Applied Machine Learning, Edge Vision &amp; GenAI Engineering</text>
+    <text x="52" y="188" class="role r4">Production Products, Developer Tooling &amp; Open Source</text>
+
+    <!-- Official Stack Icons Strip -->
+    {''.join(icon_strip)}
+
+    <!-- Architectural KPI Strip (No Pills) -->
+    <g transform="translate(52, 270)">
+      <line x1="0" y1="0" x2="540" y2="0" stroke="{t['border']}" stroke-width="1" />
+
+      <text x="0" y="28" class="metric-val">{esc(total_repos)}</text>
+      <text x="0" y="46" class="metric-lbl">REPOSITORIES</text>
+
+      <line x1="146" y1="12" x2="146" y2="48" stroke="{t['border']}" stroke-width="1" />
+      <text x="172" y="28" class="metric-val">{esc(contributions)}</text>
+      <text x="172" y="46" class="metric-lbl">12M CONTRIBUTIONS</text>
+
+      <line x1="358" y1="12" x2="358" y2="48" stroke="{t['border']}" stroke-width="1" />
+      <text x="384" y="28" class="metric-val">{esc(streak)}d</text>
+      <text x="384" y="46" class="metric-lbl">PEAK STREAK</text>
     </g>
 
-    <!-- Status eyebrow pill -->
-    <rect x="52" y="46" width="396" height="28" rx="14" fill="#0F172A" fill-opacity="0.72" stroke="#22D3EE" stroke-opacity="0.28" />
-    <circle class="dot-live" cx="72" cy="60" r="4.5" fill="#10B981" />
-    <text x="86" y="64" class="eyebrow">IIT MADRAS • SYSTEMS &amp; AI ENGINEER</text>
-
-    <!-- Main Identity -->
-    <text x="52" y="136" class="title">Mohammad Ayan</text>
-    <rect class="accent-bar" x="52" y="152" width="160" height="3.5" rx="2" fill="url(#accentGrad)" />
-
-    <!-- Animated Role Ticker -->
-    <text x="52" y="196" class="role r1">&gt;_ Distributed Systems &amp; Cloud Backend Architect</text>
-    <text x="52" y="196" class="role r2">&gt;_ Native macOS / iOS (Swift) &amp; Android (KMP / Compose)</text>
-    <text x="52" y="196" class="role r3">&gt;_ Applied AI, Edge Vision (YOLOv8) &amp; GenAI Pipelines</text>
-    <text x="52" y="196" class="role r4">&gt;_ Shipping Minimal Products, Tools &amp; Open Source</text>
-
-    <text x="52" y="232" class="sub">Building high-throughput microservices, native Apple &amp; Android apps, and end-to-end ML systems.</text>
-
-    <!-- Minimal Live Telemetry Pills -->
-    <g transform="translate(52, 268)">
-      <rect x="0" y="0" width="178" height="44" rx="10" fill="#0B1120" fill-opacity="0.82" stroke="#1E293B" />
-      <text x="16" y="20" class="hud-val">{esc(total_repos)} <tspan class="hud-lbl" dx="4">Repositories</tspan></text>
-      <text x="16" y="36" class="hud-lbl">Synced &amp; Active</text>
-
-      <rect x="192" y="0" width="214" height="44" rx="10" fill="#0B1120" fill-opacity="0.82" stroke="#1E293B" />
-      <text x="208" y="20" class="hud-val">{esc(contributions)} <tspan class="hud-lbl" dx="4">Yearly Activity</tspan></text>
-      <text x="208" y="36" class="hud-lbl">Commits • PRs • Private</text>
-
-      <rect x="420" y="0" width="184" height="44" rx="10" fill="#0B1120" fill-opacity="0.82" stroke="#1E293B" />
-      <text x="436" y="20" class="hud-val">{esc(top_langs)}+ <tspan class="hud-lbl" dx="4">Core Stacks</tspan></text>
-      <text x="436" y="36" class="hud-lbl">Web • Mobile • ML</text>
-    </g>
-
-    <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="17.5" stroke="url(#borderGlow)" stroke-width="1.5" />
+    <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="13.5" stroke="{t['border']}" stroke-width="1.5" />
   </g>
     """
     return wrap_svg(1200, 360, css, body, defs)

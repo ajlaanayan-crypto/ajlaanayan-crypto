@@ -1,4 +1,4 @@
-"""Build dynamic, animated SVG profile components from live GitHub telemetry."""
+"""Build dual-theme (light & dark) animated SVG profile components from live GitHub data."""
 
 from __future__ import annotations
 
@@ -6,14 +6,16 @@ import collections
 import datetime
 import json
 import os
+import shutil
 import subprocess
 import urllib.error
 import urllib.request
 
 from components import (
+    render_cta_button,
     render_footer,
     render_hero_banner,
-    render_nav_pill,
+    render_nav_tab,
     render_project_card,
     render_stack_marquee,
     render_telemetry_dashboard,
@@ -21,9 +23,7 @@ from components import (
 )
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BG_HERO = os.path.join(REPO_ROOT, "assets", "bg", "hero-bg.jpg")
-BG_PANEL = os.path.join(REPO_ROOT, "assets", "bg", "panel-bg.jpg")
-BG_CARD = os.path.join(REPO_ROOT, "assets", "bg", "card-bg.jpg")
+BG_DIR = os.path.join(REPO_ROOT, "assets", "bg")
 DIST_DIR = os.path.join(REPO_ROOT, "assets", "dist")
 DATA_PATH = os.path.join(REPO_ROOT, "assets", "data", "stats.json")
 
@@ -33,33 +33,33 @@ FEATURED_REPOS = [
     {
         "repo": "mohammad-ayan-portfolio",
         "title": "Mohammad Ayan Portfolio",
-        "badge": "PORTFOLIO",
-        "badge_color": "#22D3EE",
-        "stack": "Liquid Glass • Vanilla JS",
+        "index_tag": "01 / PORTFOLIO",
+        "stack": "Liquid Glass · Vanilla JS",
+        "icons": ["html5", "javascript", "css"],
         "fallback_desc": "Interactive Liquid Glass engineering portfolio showcasing distributed systems & AI architectures.",
     },
     {
         "repo": "3d-developer-portfolio",
         "title": "3D Developer Portfolio",
-        "badge": "3D WEB",
-        "badge_color": "#818CF8",
-        "stack": "Next.js • Spline • GSAP",
+        "index_tag": "02 / 3D WEB",
+        "stack": "Next.js · Three.js · GSAP",
+        "icons": ["typescript", "nextdotjs", "threedotjs", "tailwindcss"],
         "fallback_desc": "Interactive 3D developer showcase powered by Next.js, Framer Motion, and GSAP animations.",
     },
     {
         "repo": "sih24-isro-satquery-fullstack",
         "title": "ISRO SatQuery AI (SIH '24)",
-        "badge": "HACKATHON",
-        "badge_color": "#10B981",
-        "stack": "Next.js • Mapbox GIS • AI",
+        "index_tag": "03 / SATELLITE AI",
+        "stack": "Next.js · Mapbox GIS · AI",
+        "icons": ["typescript", "nextdotjs", "mapbox", "python"],
         "fallback_desc": "Agentic vision-language GIS workspace for synchronized Optical & SAR satellite change detection.",
     },
     {
         "repo": "forge2-multi-agent-kanban",
         "title": "Forge 2 — Multi-Agent Kanban",
-        "badge": "MULTI-AGENT",
-        "badge_color": "#F59E0B",
-        "stack": "Laravel • React • Slack",
+        "index_tag": "04 / MULTI-AGENT",
+        "stack": "Laravel · React · SQLite",
+        "icons": ["php", "laravel", "react", "vite"],
         "fallback_desc": "Trello-style Kanban platform built autonomously via Hermes & OpenClaw multi-agent orchestration.",
     },
 ]
@@ -115,7 +115,6 @@ def fetch_stats(cached: dict) -> dict:
         return stats
 
     try:
-        # 1. Fetch owned/org repos (public + private if token permits)
         repos: list[dict] = []
         page = 1
         while True:
@@ -125,7 +124,6 @@ def fetch_stats(cached: dict) -> dict:
                     token,
                 )
             except urllib.error.HTTPError:
-                # Fallback to public user repos if scoped GITHUB_TOKEN lacks /user/repos access
                 batch = _gh_request(
                     f"https://api.github.com/users/{USERNAME}/repos?type=owner&per_page=100&page={page}",
                     token,
@@ -141,7 +139,6 @@ def fetch_stats(cached: dict) -> dict:
         pub_count = sum(1 for r in non_forks if not r.get("private"))
         priv_count = sum(1 for r in non_forks if r.get("private"))
 
-        # Preserve private counts if running with a repo-only GITHUB_TOKEN in Actions
         if priv_count == 0 and cached.get("private_repos", 0) > 0:
             priv_count = cached["private_repos"]
 
@@ -174,7 +171,6 @@ def fetch_stats(cached: dict) -> dict:
             }
         stats["featured_meta"] = featured_meta
 
-        # 2. GraphQL contributions & 16-week velocity
         gql = """
         query($login: String!) {
           user(login: $login) {
@@ -203,7 +199,6 @@ def fetch_stats(cached: dict) -> dict:
         cal = cc["contributionCalendar"]
         weeks = cal.get("weeks", [])
         yearly = cal.get("totalContributions", 0)
-        # Preserve restricted-inclusive count if Actions default GITHUB_TOKEN omits private contributions
         if cc.get("restrictedContributionsCount", 0) == 0 and cached.get("yearly_contributions", 0) > yearly:
             yearly = cached["yearly_contributions"]
 
@@ -219,51 +214,46 @@ def fetch_stats(cached: dict) -> dict:
     return stats
 
 
-def write_svg(filename: str, content: str) -> None:
-    os.makedirs(DIST_DIR, exist_ok=True)
-    path = os.path.join(DIST_DIR, filename)
+def write_svg(theme: str, filename: str, content: str) -> None:
+    out_dir = os.path.join(DIST_DIR, theme)
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, filename)
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
     print(f"Generated {os.path.relpath(path, REPO_ROOT)} ({len(content):,} bytes)")
 
 
-def main() -> None:
-    cached = {}
-    if os.path.isfile(DATA_PATH):
-        with open(DATA_PATH, encoding="utf-8") as f:
-            cached = json.load(f)
+def build_theme(theme: str, stats: dict) -> None:
+    """Render every modular SVG component for a single theme ('light' or 'dark')."""
+    bg_hero = os.path.join(BG_DIR, f"hero-{theme}.jpg")
+    bg_panel = os.path.join(BG_DIR, f"panel-{theme}.jpg")
+    bg_card = os.path.join(BG_DIR, f"card-{theme}.jpg")
 
-    stats = fetch_stats(cached)
-    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    with open(DATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=2)
+    write_svg(theme, "hero-banner.svg", render_hero_banner(stats, bg_hero, theme=theme))
 
-    # 1. Hero banner
-    write_svg("hero-banner.svg", render_hero_banner(stats, BG_HERO))
-
-    # 2. Modular clickable navigation & CTA pills
     nav_specs = [
-        ("nav-about.svg", "About", "#22D3EE", 104, 0.0),
-        ("nav-console.svg", "Console", "#818CF8", 118, 0.3),
-        ("nav-projects.svg", "Projects", "#10B981", 124, 0.6),
-        ("nav-stack.svg", "Stack", "#F59E0B", 104, 0.9),
-        ("nav-telemetry.svg", "Telemetry", "#38BDF8", 132, 1.2),
-        ("nav-connect.svg", "Connect", "#EC4899", 118, 1.5),
-        ("cta-email.svg", "Email Me", "#EF4444", 128, 0.0),
-        ("cta-linkedin.svg", "LinkedIn", "#0EA5E9", 128, 0.4),
-        ("cta-portfolio.svg", "Portfolio", "#22D3EE", 134, 0.8),
-        ("cta-repos.svg", "All Repos", "#A855F7", 134, 1.2),
+        ("nav-about.svg", "About", 98, 0.0),
+        ("nav-console.svg", "Console", 112, 0.3),
+        ("nav-projects.svg", "Projects", 118, 0.6),
+        ("nav-stack.svg", "Stack", 98, 0.9),
+        ("nav-telemetry.svg", "Telemetry", 126, 1.2),
+        ("nav-connect.svg", "Connect", 112, 1.5),
     ]
-    for fname, label, color, width, delay in nav_specs:
-        write_svg(fname, render_nav_pill(label, color, width, delay))
+    for fname, label, width, delay in nav_specs:
+        write_svg(theme, fname, render_nav_tab(label, theme=theme, width=width, delay_s=delay))
 
-    # 3. Live developer terminal console
-    write_svg("terminal-console.svg", render_terminal_console(stats, BG_PANEL))
+    cta_specs = [
+        ("cta-email.svg", "Email Me", "gmail", 142, 0.0),
+        ("cta-linkedin.svg", "LinkedIn", "linkedin", 142, 0.4),
+        ("cta-portfolio.svg", "Portfolio", "vercel", 146, 0.8),
+        ("cta-repos.svg", "All Repos", "github", 146, 1.2),
+    ]
+    for fname, label, icon_key, width, delay in cta_specs:
+        write_svg(theme, fname, render_cta_button(label, icon_key, theme=theme, width=width, delay_s=delay))
 
-    # 4. Dual-row infinite animated tech stack marquee
-    write_svg("stack-marquee.svg", render_stack_marquee(BG_PANEL))
+    write_svg(theme, "terminal-console.svg", render_terminal_console(stats, bg_panel, theme=theme))
+    write_svg(theme, "stack-marquee.svg", render_stack_marquee(bg_panel, theme=theme))
 
-    # 5. Four clickable animated showcase project cards
     fmeta = stats.get("featured_meta", {})
     for idx, spec in enumerate(FEATURED_REPOS):
         meta = fmeta.get(spec["repo"], {})
@@ -273,13 +263,36 @@ def main() -> None:
             "language": meta.get("language", "TypeScript"),
             "description": meta.get("description", spec["fallback_desc"]),
         }
-        write_svg(f"card-{spec['repo']}.svg", render_project_card(card_data, BG_CARD, delay_s=idx * 0.45))
+        write_svg(
+            theme,
+            f"card-{spec['repo']}.svg",
+            render_project_card(card_data, bg_card, theme=theme, delay_s=idx * 0.45),
+        )
 
-    # 6. Dynamic telemetry dashboard
-    write_svg("telemetry-dashboard.svg", render_telemetry_dashboard(stats, BG_PANEL))
+    write_svg(theme, "telemetry-dashboard.svg", render_telemetry_dashboard(stats, bg_panel, theme=theme))
+    write_svg(theme, "footer-connect.svg", render_footer(stats, bg_panel, theme=theme))
 
-    # 7. Minimal animated footer
-    write_svg("footer-connect.svg", render_footer(stats, BG_PANEL))
+
+def main() -> None:
+    cached = {}
+    if os.path.isfile(DATA_PATH):
+        with open(DATA_PATH, encoding="utf-8") as f:
+            cached = json.load(f)
+
+    # Remove old single-theme SVGs from dist root if present
+    if os.path.isdir(DIST_DIR):
+        for entry in os.listdir(DIST_DIR):
+            ep = os.path.join(DIST_DIR, entry)
+            if os.path.isfile(ep) and entry.endswith(".svg"):
+                os.remove(ep)
+
+    stats = fetch_stats(cached)
+    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2)
+
+    for theme in ("light", "dark"):
+        build_theme(theme, stats)
 
 
 if __name__ == "__main__":
