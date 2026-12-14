@@ -22,7 +22,7 @@
 
     <text x="28" y="32" class="kicker">LIVE INTERACTIVE ARENA  ·  TIC-TAC-TOE VS MINIMAX AI</text>
     <text x="28" y="62" class="status">YOUR TURN (X)  ·  CLICK ANY EMPTY CELL ON THE BOARD BELOW</text>
-    <text x="28" y="86" class="sub">Last move: Open Board  ·  1-click GitHub Issue move</text>
+    <text x="28" y="86" class="sub">Last move: @ajlaanayan-crypto  ·  1-click GitHub Issue move</text>
 
     <g transform="translate(690, 48)">
       <text x="0" y="0" class="sc-val">0</text>

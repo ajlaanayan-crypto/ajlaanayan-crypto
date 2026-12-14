@@ -31,11 +31,7 @@
     <image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCACMAIwDASIAAhEBAxEB/8QAGwABAQEBAQEBAQAAAAAAAAAAAAECBAUDBgf/xAAnEAEBAAIBAwIFBQAAAAAAAAAAAQIRAwQSIQUxBhMiUXEUQZGh8f/EABYBAQEBAAAAAAAAAAAAAAAAAAABAv/EABURAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIRAxEAPwD+9pRKACAVFQBKWoAioAACytbYWUHg+udJ2dR87GfTn7/lydNO3OP0nV8OPPw3DL/Hg3ivFyXHKeYzR2ceXbdPt81z4zu4/HvPZO77g94EaCobACjNoFQAASgBtAXZtkBr3cfWdPjnN+1n7urbOfmIPO45cbq+LG8uHHK79m+T6L5m8f7jWHbljvGyxB6SA0AlqbAoICoqUEKIACbAEACpsB8uXHccPJ08uVuno5eXyyx8oO8qWptQQAA2gLUTYAImwWomwAEBULUAqWKgOkQBUogBtAAGbQXbIAAlAqAAbRAUQB0oVAXaAAlptKBagAAAIWoBagAIACbAHQbTaWgtqbQA2AAIAbQQFTYgGwAAQADSD6oooiiAqWibA2bS1AXaAAAACACrIgmjTUjXaCCCi7S1EoLagACUA2CAoixABqASNyEjciCSeHl9T8Sel9PzXiy5suTLH3vHj3T+Xi/GHqXVfrOTocc+zgx1uY+Ll+X5qYy/dm1qR//Z" x="0" y="0" width="112" height="112" preserveAspectRatio="xMidYMid slice" />
     <rect x="0" y="0" width="112" height="112" fill="#FFFFFF" fill-opacity="0.78" />
     
-        <g class="hint">
-          <line x1="48" y1="56" x2="64" y2="56" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" />
-          <line x1="56" y1="48" x2="56" y2="64" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" />
-        </g>
-        <text x="12" y="100" class="coord">05</text>
+        <circle class="o-ring" cx="56" cy="56" r="24" stroke="#2563EB" stroke-width="5" fill="none" />
         
     <rect x="0.75" y="0.75" width="110.5" height="110.5" rx="9.5" stroke="#E2E8F0" stroke-width="1.2" />
   </g>
