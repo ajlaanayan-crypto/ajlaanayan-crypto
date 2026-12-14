@@ -2,9 +2,9 @@
   "board": [
     "",
     "",
-    "X",
     "",
-    "O",
+    "",
+    "",
     "",
     "",
     "",
@@ -17,6 +17,6 @@
     "O": 0,
     "draws": 0
   },
-  "last_player": "@ajlaanayan-crypto",
-  "move_count": 2
+  "last_player": "@ajlaanayan-crypto (reset)",
+  "move_count": 0
 }
