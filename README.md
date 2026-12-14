@@ -88,24 +88,29 @@
 ### Selected Work
 
 <div align="center">
-  <a href="https://github.com/ajlaanayan-crypto/mohammad-ayan-portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-mohammad-ayan-portfolio.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-mohammad-ayan-portfolio.svg" /><img src="./assets/dist/light/card-mohammad-ayan-portfolio.svg" width="49%" alt="Mohammad Ayan Portfolio" /></picture></a>
-  <a href="https://github.com/ajlaanayan-crypto/3d-developer-portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-3d-developer-portfolio.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-3d-developer-portfolio.svg" /><img src="./assets/dist/light/card-3d-developer-portfolio.svg" width="49%" alt="3D Developer Portfolio" /></picture></a>
-  <br/>
-  <a href="https://github.com/ajlaanayan-crypto/sih24-isro-satquery-fullstack"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-sih24-isro-satquery-fullstack.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-sih24-isro-satquery-fullstack.svg" /><img src="./assets/dist/light/card-sih24-isro-satquery-fullstack.svg" width="49%" alt="ISRO SatQuery AI" /></picture></a>
+  <a href="https://github.com/ajlaanayan-crypto/sih26-isro-satquery-fullstack"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-sih26-isro-satquery-fullstack.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-sih26-isro-satquery-fullstack.svg" /><img src="./assets/dist/light/card-sih26-isro-satquery-fullstack.svg" width="49%" alt="ISRO SatQuery AI (SIH '26)" /></picture></a>
   <a href="https://github.com/ajlaanayan-crypto/forge2-multi-agent-kanban"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-forge2-multi-agent-kanban.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-forge2-multi-agent-kanban.svg" /><img src="./assets/dist/light/card-forge2-multi-agent-kanban.svg" width="49%" alt="Forge 2 Multi-Agent Kanban" /></picture></a>
+  <br/>
+  <a href="https://github.com/ajlaanayan-crypto/krishi-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-krishi-ai.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-krishi-ai.svg" /><img src="./assets/dist/light/card-krishi-ai.svg" width="49%" alt="Krishi AI" /></picture></a>
+  <a href="https://github.com/ajlaanayan-crypto/retailx-pos"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-retailx-pos.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-retailx-pos.svg" /><img src="./assets/dist/light/card-retailx-pos.svg" width="49%" alt="RetailX POS" /></picture></a>
+  <br/>
+  <a href="https://github.com/ajlaanayan-crypto/nexus-multiplayer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-nexus-multiplayer.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-nexus-multiplayer.svg" /><img src="./assets/dist/light/card-nexus-multiplayer.svg" width="49%" alt="Nexus Multiplayer" /></picture></a>
+  <a href="https://github.com/ajlaanayan-crypto/shieldbrowser-website"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dist/dark/card-shieldbrowser-website.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dist/light/card-shieldbrowser-website.svg" /><img src="./assets/dist/light/card-shieldbrowser-website.svg" width="49%" alt="ShieldBrowser Product Portal" /></picture></a>
 </div>
 
 <br/>
 
 <details>
-<summary><b>Hackathons &amp; Open-Source Index (Public)</b></summary>
+<summary><b>Hackathons, Portfolios &amp; Open-Source Index (Public)</b></summary>
 
 | Project | Domain | Repository |
 | :--- | :--- | :--- |
-| **ISRO SatQuery AI (SIH '24)** | Multimodal Optical + SAR GIS &amp; Change Detection | [FullStack](https://github.com/ajlaanayan-crypto/sih24-isro-satquery-fullstack) · [Prototype](https://github.com/ajlaanayan-crypto/sih24-isro-satquery-prototype) · [Live Map](https://github.com/ajlaanayan-crypto/sih24-isro-satquery-live-map) |
+| **ISRO SatQuery AI (SIH '26)** | Multimodal Optical + SAR GIS &amp; Change Detection | [FullStack](https://github.com/ajlaanayan-crypto/sih26-isro-satquery-fullstack) · [Prototype](https://github.com/ajlaanayan-crypto/sih26-isro-satquery-prototype) · [Live Map](https://github.com/ajlaanayan-crypto/sih26-isro-satquery-live-map) |
 | **Forge 2 — Multi-Agent Kanban** | Autonomous Slack-orchestrated Kanban platform | [forge2-multi-agent-kanban](https://github.com/ajlaanayan-crypto/forge2-multi-agent-kanban) |
-| **Krishi AI** | Agricultural intelligence &amp; crop advisory prototype | [krishi-ai](https://github.com/ajlaanayan-crypto/krishi-ai) |
+| **Krishi AI** | Agricultural intelligence &amp; crop advisory platform | [krishi-ai](https://github.com/ajlaanayan-crypto/krishi-ai) |
 | **RetailX POS** | AI Kirana POS, bill OCR &amp; digital UPI ledger | [retailx-pos](https://github.com/ajlaanayan-crypto/retailx-pos) |
+| **GBA Pro Studio &amp; CyberVision AR** | Electron desktop studio &amp; DeepAR hand-tracking WebAR | [gba-pro-studio](https://github.com/ajlaanayan-crypto/gba-pro-studio) · [cybervision-ar](https://github.com/ajlaanayan-crypto/cybervision-ar) |
+| **Engineering Portfolios** | Liquid Glass flagship &amp; Three.js / GSAP 3D showcase | [mohammad-ayan-portfolio](https://github.com/ajlaanayan-crypto/mohammad-ayan-portfolio) · [3d-developer-portfolio](https://github.com/ajlaanayan-crypto/3d-developer-portfolio) |
 | **Manim Slides (OSS Fork)** | Interactive presentation engine for Manim | [manim-slides](https://github.com/ajlaanayan-crypto/manim-slides) |
 
 </details>

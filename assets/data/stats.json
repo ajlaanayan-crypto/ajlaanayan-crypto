@@ -3,7 +3,7 @@
   "public_repos": 30,
   "private_repos": 28,
   "total_repos": 58,
-  "latest_repo": "ajlaanayan-crypto",
+  "latest_repo": "mohammad-ayan-portfolio",
   "languages": [
     {
       "name": "TypeScript",
@@ -39,17 +39,7 @@
     }
   ],
   "featured_meta": {
-    "mohammad-ayan-portfolio": {
-      "stars": 1,
-      "language": "HTML",
-      "description": "Interactive Liquid Glass engineering portfolio showcasing distributed systems & AI architectures."
-    },
-    "3d-developer-portfolio": {
-      "stars": 1,
-      "language": "TypeScript",
-      "description": "Interactive 3D developer showcase powered by Next.js, Framer Motion, and GSAP animations."
-    },
-    "sih24-isro-satquery-fullstack": {
+    "sih26-isro-satquery-fullstack": {
       "stars": 0,
       "language": "TypeScript",
       "description": "Agentic vision-language GIS workspace for synchronized Optical & SAR satellite change detection."
@@ -58,9 +48,29 @@
       "stars": 0,
       "language": "PHP",
       "description": "Trello-style Kanban platform built autonomously via Hermes & OpenClaw multi-agent orchestration."
+    },
+    "krishi-ai": {
+      "stars": 0,
+      "language": "Vue",
+      "description": "Agri-AI platform for crop disease detection, soil analytics, and yield forecasting."
+    },
+    "retailx-pos": {
+      "stars": 0,
+      "language": "TypeScript",
+      "description": "Modern retail point of sale (POS), barcode inventory, and invoicing web application built with Next.js."
+    },
+    "nexus-multiplayer": {
+      "stars": 0,
+      "language": "TypeScript",
+      "description": "Real-time multiplayer interactive 3D gaming lobby and synchronization engine."
+    },
+    "shieldbrowser-website": {
+      "stars": 0,
+      "language": "HTML",
+      "description": "Official product web portal for ShieldBrowser \u2014 macOS hardware screen-share invisible privacy browser."
     }
   },
-  "yearly_contributions": 630,
+  "yearly_contributions": 637,
   "total_prs": 4,
   "longest_streak": 6,
   "weekly_totals": [
@@ -79,6 +89,6 @@
     14,
     22,
     26,
-    36
+    43
   ]
 }

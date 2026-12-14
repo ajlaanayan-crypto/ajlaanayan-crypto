@@ -37,7 +37,7 @@ def render_trophies(stats: dict, bg_path: str, theme: str = "dark") -> str:
         ("VELOCITY", "S", f"{yearly} Activity", platinum, "vercel"),
         ("POLYGLOT", "A+", f"{lang_count}+ Stacks", sapphire, "typescript"),
         ("APPLE & KMP", "S", "Swift · Kotlin", gold, "apple"),
-        ("HACKATHON", "A+", "SIH '24 · Forge", emerald, "python"),
+        ("HACKATHON", "A+", "SIH '26 · Forge", emerald, "python"),
         ("APPLIED AI", "A+", "Vision · GenAI", sapphire, "pytorch"),
     ]
 
