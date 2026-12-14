@@ -1,0 +1,42 @@
+name: Update Dynamic Profile Components
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-svg-components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build dynamic SVG profile components
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python3 scripts/build_profile.py
+
+      - name: Commit and push updated components
+        run: |
+          git config user.name "Mohammad Ayan"
+          git config user.email "ajlaan.ayan@gmail.com"
+          git add assets/dist assets/data/stats.json
+          if git diff --cached --quiet; then
+            echo "No telemetry changes to commit."
+          else
+            git commit -m "chore(profile): refresh live GitHub telemetry SVG components"
+            git push
+          fi

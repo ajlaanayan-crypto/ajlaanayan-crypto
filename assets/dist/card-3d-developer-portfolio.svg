@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="190" viewBox="0 0 580 190" fill="none" role="img">
+  <defs>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="580" height="190" rx="16" />
+    </clipPath>
+    <linearGradient id="topGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </linearGradient>
+    
+  </defs>
+  <style>
+
+    .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #F8FAFC; }
+    .badge { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 11px; font-weight: 700; fill: #818CF8; letter-spacing: 0.9px; }
+    .desc { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #94A3B8; }
+    .meta { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 12.5px; fill: #CBD5E1; }
+    .arrow { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 16px; font-weight: 700; fill: #818CF8; }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.75; }
+      50% { transform: translate(4px, -2px); opacity: 1; }
+    }
+    @keyframes lineSweep {
+      0% { transform: translateX(-220px); }
+      100% { transform: translateX(620px); }
+    }
+    .beacon { transform-box: fill-box; transform-origin: center; animation: pulseBeacon 2.6s ease-in-out 0.45s infinite; }
+    .nudge { animation: arrowNudge 2.4s ease-in-out 0.45s infinite; }
+    .top-sweep { animation: lineSweep 6s linear 0.45s infinite; }
+    
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCADSAkQDASIAAhEBAxEB/8QAGgABAQEBAQEBAAAAAAAAAAAAAAECAwQFB//EADMQAQEAAgADBQcDAwQDAAAAAAABAhEDITESQXGBsSMyMzRRYXIEIsETJFJCQ5GhFERi/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAWEQEBAQAAAAAAAAAAAAAAAAAAEQH/2gAMAwEAAhEDEQA/APxMO7rqM3PXSedet4HTHlxJby5l43+M19+9zlt4vnUGV3bzNoACKAzbstQXMEKiN4iValqaqM1alRcZStM0aSpeq1EaxEqpRWSqlRpABQFBBUABQQUBAABQomhUAFQAUBAUEF0AgqAsBQRpF7lCKiwFCKqEaZXq0KqRVxFWVlVFDYDWOdwzmU6yvTb9Onc8mno4WW+Frvx5A3M8p37XLOZcHPfLnGLS/Bz8vUGdftROmM8TtfWIKG59RAtt6m0WDzxvH4vnU2s+NfGsDMa3C2MikXdQNiwS0TaLFZpam01SoJUC1ktQazC9ELURrEqVUGjuZW1kURaiKACgAAACoAu0AFEAVAAABUAAABUAXaAAACqysAWIKNEO5O8G9iToqg1GVVFWVJRRVQVGjaG1Gtt8HLWeu7Lk5bNg9S/7PE8vVntdqTL681nwuJ5eqDH+ieKNX3J4soAnMQVZebJOo4Ou/b3xrDX+/fGuajQibEjRtnZsqrtE2WpQQ2m9optm0tBcxClSiiVNojQCWipQTuRRAGgAAAAAAAFQ2AAAoggogoCptBRBQNKIAgoqCgaDabQaEgosVlqVQ6KhsGhNqC7VlWqjQztdqi7EAaENqO3Bv7Lj9OcdcfhcTy9Xlwz7Ocvd3vVhy4fE8vVNEs9nPFnTd+HPGssqgugHNZecY2svODg634+XjXLbplfb5eNchGt/c392QF2bNpaCpv6JtNixdpsBULS1mopU2qDYgAl6IIiiKguAAoAACgigggKogoCAAChRFEABQRQBAUEFAEVABQCchFAABpEnJpQnJUqTkDYgoqpFKhtdsi0a2bRCi7er9NnvhcTG93Z5+byu/wCm5YcXwnqD0Weyl/8AqubW7/Rmv8r6Q3L9kGRrQDzk96Cz3p4jk3n8fPxrjt042WuLxJOvau/+XIGtpsQSLsQ2KKzsQi7Te0BYbE2DQmxNgVOpsQE2VKNZgIooAAACiAGwAVAA2AAAABoAAFNoAAoAICoaAFABAAABYIuwDYaUa2MrsFNooKbQ2o1sTYgogorv+m548Wfaerzt8PiXhZ9qc+6y98QezXsJ+V9Iy1uZcDHLG243K+XKcmQXtWdKJoBwO1rKSdWMstcpeaY+9PEc3TjfH4n5X1Y21xvj8T8r6uewjRtNpsIuzZsCAgCobTmKu0RLQXaCIoU2guYqAKAAKioIqKoAiCiKoIqIKIKAACoJBUBQURBRBQBQAQFEUAEQAFAAF2rICqmwFXaCiiHMFAAAAVNgO/D4l4XAxs5y53c7ryjvLjlj2sLvG/8AX2ry35bH876ROHxLws9znvrL0oPWLjceJj2sMpr72SwB4Nrjf3TxRZ708Rh0419vxPyvq57b43x+J+V9WANmwA2u0BARBV2logKgIoCCgAoClE0AAoIIKKIKAgoAigIKIIAoCiURRFAUSiKCgigIoIIoKCKIIKigAUAABdAigBV0aNqqVNLo5roE0jWjQjOjTWkBu/LY/nfSObrl8tj+d9I5C019heYFdePwP6f7seeF/wCvtXKe9PF7u13a3Lysve83E4H9PKZY88Lf+PtRYzxr/ccT8r6sN8b5jiflfVztCGzYCRdomzYsUTYJCp0BFiCoKAAAAAAAAAoIqACoAoACAACggAGwABQAQIAoAAggCigICAoCoCoLoEUURFIsgiaXS9wIaA0oC6NAmza6ATYujQN35bH876RjW70dLN/p8df530hMZjPv9QSYYzru37Ua0A7rjlq9JZesvSsmPvQbcv1XBuHGzzx3cLlfK/SvO+llO1xuJhemXalfN56ADQACAaNKbBBU0AgqImgAQAVQQAABUAUQBQEAQUFAAQSAAoomxIACiiCCiCgoIAgsBUUAEQFRVBUUQWQkUZJyBZATvXSmlDQpoRNGmgKmvsaUVKnkSW3Um1awnW/YK3qY/p8fr2r6RnTd+Bj+V9IzpCsjQK660TrCWrNWzuVtv/2cvHL+XzpOUfS6fqbv63+Xzp0gJo0qis6FEGdGl0ulKyKmtIHVKoDIugEFRBBUAAAAAFARQQEUBBUUUBBAFAUQQBQBUAEBUUURQQARQBYgCiposhJ3qMgsVQ6AohpdCiVJF0qCGhdGlRBrRoKy3h0y8k01hOWXkFa17GflfSMt34M/K+kZ0FQa0BWtk6srOo6u2N/ubPvf5eHLD9u8enfHtw+Z87/LhjJZq9LyqjzjVx7NsvWckFRGtGgZF0IVNJWkFZ0NJYgiUUGRbE0AAggACoAAACgAIAAACgioAAAAAAAAoIAACgioAKQEFkJGhAF0qL0BZBCRdLoEoLpZFZTSyLpdCVNC6XQiI1o0CNY9MvI03w8eWQHZ9lPyqakdLPZzxrKqaAIOZOoQd3bD5nzv8uOPSOvD+Znjf5c8ZyVHPjY85l9fVzejPHtYWd/WOCwRFEghpUQTQqaIqJWkQS9EVKinVnopZsEAACogKgAACiAAACiAqAAACiCACqAgkABQVAAABUWAoiznRlZFARYqNRUJGkUZAkakVNJGgkEJGtEi9FzETS6UkVKg1pRKw64Y64WX30mOPasjrr9uXkGaxZ7OeNZ06X3J4s6RqoLoFcCXmvLvNc+quzfC+ZnjWZ0jfDl/8nHl31mdFwJyu3DiY9jiWTp1j0yMcbHeEy+nJR5zTWksBE0ogzoaRBmioippNNIis65i3oiCWcwvQBBUQRRABUAVFABAFAAQAAAUEBAUBQE0ogAAAAKIomjU6I0MmlkRVFiz6pGoM6oLBFkaRYrJI1IRVxDTUhBWN0XRprQlZ0umoKla4eOpcvJqz9mXk32ezJPomXuXyFxzvuTxZdOzezN8uZ2Z4o0xzHTYK8lICvQ7cD5rDxTiSTPlNACQz+Dn4fyCjzIACXoAId4JqolBEQBlUQBUTvBAoAIoAgCAAAACoAL3IAKgAqAAoGggAAAdygCAAd6gJqxrvAZUBRZ1aAZ1Wp0BWdVqAMrGgaTRqAMNL3gqDXD+Jj4go79zWc1weXLnAFxy/wBCAigCK//Z" x="0" y="0" width="580" height="190" preserveAspectRatio="xMidYMid slice" />
+    <rect x="0" y="0" width="580" height="190" fill="#060A14" fill-opacity="0.78" />
+
+    <!-- Animated top shimmer line -->
+    <rect class="top-sweep" x="0" y="0" width="180" height="2" fill="url(#topGlow)" />
+
+    <!-- Badge -->
+    <rect x="24" y="22" width="84" height="24" rx="12" fill="#0F172A" fill-opacity="0.9" stroke="#818CF8" stroke-opacity="0.35" />
+    <circle class="beacon" cx="38" cy="34" r="3.5" fill="#818CF8" />
+    <text x="48" y="38" class="badge">3D WEB</text>
+
+    <!-- Open link arrow -->
+    <text class="arrow nudge" x="540" y="39">↗</text>
+
+    <!-- Title & description -->
+    <text x="24" y="80" class="title">3D Developer Portfolio</text>
+    <text x="24" y="108" class="desc">Interactive 3D developer showcase powered by</text>
+    <text x="24" y="128" class="desc">Next.js, Framer Motion, and GSAP animations.</text>
+
+    <!-- Footer metadata -->
+    <line x1="24" y1="148" x2="556" y2="148" stroke="#1E293B" stroke-width="1" />
+    <circle cx="30" cy="168" r="5" fill="#3178C6" />
+    <text x="43" y="172" class="meta">TypeScript<tspan fill="#475569" dx="8">•</tspan><tspan fill="#94A3B8" dx="8">Next.js • Spline • GSAP</tspan></text>
+    <text x="554" y="172" text-anchor="end" class="meta">★ 1</text>
+
+    <rect x="0.75" y="0.75" width="578.5" height="188.5" rx="15.5" stroke="#1E293B" stroke-width="1.5" />
+  </g>
+    
+</svg>

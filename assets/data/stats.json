@@ -1,0 +1,84 @@
+{
+  "updated_date": "2026-12-14",
+  "public_repos": 30,
+  "private_repos": 28,
+  "total_repos": 58,
+  "latest_repo": "ajlaanayan-crypto",
+  "languages": [
+    {
+      "name": "TypeScript",
+      "count": 13
+    },
+    {
+      "name": "HTML",
+      "count": 13
+    },
+    {
+      "name": "JavaScript",
+      "count": 11
+    },
+    {
+      "name": "Swift",
+      "count": 4
+    },
+    {
+      "name": "Python",
+      "count": 4
+    },
+    {
+      "name": "Kotlin",
+      "count": 4
+    },
+    {
+      "name": "CSS",
+      "count": 2
+    },
+    {
+      "name": "C++",
+      "count": 1
+    }
+  ],
+  "featured_meta": {
+    "mohammad-ayan-portfolio": {
+      "stars": 1,
+      "language": "HTML",
+      "description": "Interactive Liquid Glass engineering portfolio showcasing distributed systems & AI architectures."
+    },
+    "3d-developer-portfolio": {
+      "stars": 1,
+      "language": "TypeScript",
+      "description": "Interactive 3D developer showcase powered by Next.js, Framer Motion, and GSAP animations."
+    },
+    "sih24-isro-satquery-fullstack": {
+      "stars": 0,
+      "language": "TypeScript",
+      "description": "Agentic vision-language GIS workspace for synchronized Optical & SAR satellite change detection."
+    },
+    "forge2-multi-agent-kanban": {
+      "stars": 0,
+      "language": "PHP",
+      "description": "Trello-style Kanban platform built autonomously via Hermes & OpenClaw multi-agent orchestration."
+    }
+  },
+  "yearly_contributions": 628,
+  "total_prs": 4,
+  "longest_streak": 6,
+  "weekly_totals": [
+    2,
+    35,
+    0,
+    0,
+    108,
+    2,
+    0,
+    2,
+    7,
+    25,
+    1,
+    0,
+    14,
+    22,
+    26,
+    34
+  ]
+}
