@@ -23,13 +23,13 @@
     <!-- Column 1: Clean Open KPIs (no boxes/extra lines) -->
     <text x="30" y="42" class="sec-hdr">GITHUB TELEMETRY</text>
     <g transform="translate(30, 82)">
-      <text x="0" y="0" class="kpi-num">645</text>
+      <text x="0" y="0" class="kpi-num">646</text>
       <text x="0" y="19" class="kpi-sub">12M CONTRIBUTIONS · 4 PRs</text>
 
       <text x="0" y="78" class="kpi-num">58</text>
       <text x="0" y="97" class="kpi-sub">30 PUBLIC · 28 PRIVATE REPOS</text>
 
-      <text x="0" y="156" class="kpi-num">8d</text>
+      <text x="0" y="156" class="kpi-num">9d</text>
       <text x="0" y="175" class="kpi-sub">PEAK CONTRIBUTION STREAK</text>
     </g>
 
